@@ -1,0 +1,577 @@
+{
+  "industry": {
+    "name": "Manufacturing",
+    "code": "MANUFACTURING",
+    "description": "Manufacturing, production, assembly operations, warehousing, and industrial processing facilities",
+    "modern_award": "Manufacturing and Associated Industries and Occupations Award 2020",
+    "award_code": "MA000010"
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Production areas, manufacturing zones, and operational facilities",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "PRODUCTION_FLOOR",
+          "name": "Production Floor",
+          "description": "Main manufacturing and production areas",
+          "capacity_based": false,
+          "coverage_multiplier": 1.0,
+          "special_requirements": ["OH&S_INDUCTION", "MACHINE_OPERATION"]
+        },
+        {
+          "code": "ASSEMBLY_LINE",
+          "name": "Assembly Line",
+          "description": "Product assembly and finishing operations",
+          "capacity_based": true,
+          "coverage_multiplier": 1.2,
+          "special_requirements": ["LINE_TRAINING", "QUALITY_SYSTEMS"]
+        },
+        {
+          "code": "QUALITY_CONTROL",
+          "name": "Quality Control Laboratory",
+          "description": "Testing, inspection, and quality assurance area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.8,
+          "special_requirements": ["QUALITY_CERTIFICATION", "TESTING_PROCEDURES"]
+        },
+        {
+          "code": "WAREHOUSE",
+          "name": "Warehouse & Storage",
+          "description": "Raw materials and finished goods storage",
+          "capacity_based": false,
+          "coverage_multiplier": 0.6,
+          "special_requirements": ["FORKLIFT_LICENSE", "MANUAL_HANDLING"]
+        },
+        {
+          "code": "DISPATCH",
+          "name": "Dispatch & Shipping",
+          "description": "Order fulfillment and shipping operations",
+          "capacity_based": false,
+          "coverage_multiplier": 0.7,
+          "special_requirements": ["LOGISTICS_SYSTEMS", "DANGEROUS_GOODS"]
+        },
+        {
+          "code": "MAINTENANCE_WORKSHOP",
+          "name": "Maintenance Workshop",
+          "description": "Equipment maintenance and repair facility",
+          "capacity_based": false,
+          "coverage_multiplier": 0.5,
+          "special_requirements": ["TRADE_QUALIFICATIONS", "ELECTRICAL_LICENSE"]
+        },
+        {
+          "code": "RAW_MATERIALS",
+          "name": "Raw Materials Receiving",
+          "description": "Incoming materials inspection and processing",
+          "capacity_based": false,
+          "coverage_multiplier": 0.4,
+          "special_requirements": ["INSPECTION_PROCEDURES", "MATERIAL_HANDLING"]
+        },
+        {
+          "code": "CLEAN_ROOM",
+          "name": "Clean Room Environment",
+          "description": "Controlled environment manufacturing (electronics, pharmaceuticals)",
+          "capacity_based": false,
+          "coverage_multiplier": 1.3,
+          "special_requirements": ["CLEAN_ROOM_CERTIFICATION", "CONTAMINATION_CONTROL"]
+        },
+        {
+          "code": "HEAVY_MACHINERY",
+          "name": "Heavy Machinery Operations",
+          "description": "Large scale machinery and industrial equipment",
+          "capacity_based": false,
+          "coverage_multiplier": 1.1,
+          "special_requirements": ["MACHINERY_LICENSE", "SAFETY_TRAINING"]
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Manufacturing operational departments",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "PRODUCTION_OPERATIONS",
+          "name": "Production Operations",
+          "description": "Core manufacturing and production activities",
+          "departments": ["MANUFACTURING", "ASSEMBLY", "PROCESSING"],
+          "modern_award_classification": "Manufacturing worker"
+        },
+        {
+          "code": "QUALITY_ASSURANCE",
+          "name": "Quality Assurance",
+          "description": "Quality control and testing operations",
+          "departments": ["INSPECTION", "TESTING", "COMPLIANCE"],
+          "modern_award_classification": "Technical officer"
+        },
+        {
+          "code": "LOGISTICS_WAREHOUSE",
+          "name": "Logistics & Warehousing",
+          "description": "Materials handling and distribution",
+          "departments": ["WAREHOUSE", "DISPATCH", "RECEIVING"],
+          "modern_award_classification": "Manufacturing worker"
+        },
+        {
+          "code": "MAINTENANCE_ENGINEERING",
+          "name": "Maintenance & Engineering",
+          "description": "Equipment maintenance and technical services",
+          "departments": ["MECHANICAL", "ELECTRICAL", "INSTRUMENTATION"],
+          "modern_award_classification": "Tradesperson"
+        },
+        {
+          "code": "MANAGEMENT_SUPERVISION",
+          "name": "Management & Supervision",
+          "description": "Production management and supervision",
+          "departments": ["PRODUCTION_MANAGEMENT", "SHIFT_SUPERVISION"],
+          "modern_award_classification": "Supervisor"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific manufacturing positions and responsibilities",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "PRODUCTION_MANAGER",
+          "name": "Production Manager",
+          "description": "Overall production operations management",
+          "department": "MANAGEMENT_SUPERVISION",
+          "award_classification": "Supervisor level 1",
+          "base_hourly_rate": 38.50,
+          "required_qualifications": ["MANAGEMENT_EXPERIENCE", "PRODUCTION_SYSTEMS"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SHIFT_SUPERVISOR", "SENIOR_OPERATOR"]
+        },
+        {
+          "code": "SHIFT_SUPERVISOR",
+          "name": "Shift Supervisor",
+          "description": "Shift-level production supervision",
+          "department": "MANAGEMENT_SUPERVISION",
+          "award_classification": "Manufacturing worker level 5",
+          "base_hourly_rate": 32.80,
+          "required_qualifications": ["SUPERVISORY_SKILLS", "PRODUCTION_EXPERIENCE"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SENIOR_OPERATOR", "PRODUCTION_MANAGER"]
+        },
+        {
+          "code": "QUALITY_SUPERVISOR",
+          "name": "Quality Control Supervisor",
+          "description": "Quality assurance and testing supervision",
+          "department": "QUALITY_ASSURANCE",
+          "award_classification": "Technical officer level 3",
+          "base_hourly_rate": 35.20,
+          "required_qualifications": ["QUALITY_SYSTEMS", "ISO_CERTIFICATION"],
+          "coverage_priority": 2,
+          "replacement_roles": ["QUALITY_INSPECTOR", "SENIOR_TECHNICIAN"]
+        },
+        {
+          "code": "SENIOR_MACHINE_OPERATOR",
+          "name": "Senior Machine Operator",
+          "description": "Complex machinery operation and training",
+          "department": "PRODUCTION_OPERATIONS",
+          "award_classification": "Manufacturing worker level 4",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["ADVANCED_MACHINE_TRAINING", "SAFETY_CERTIFICATION"],
+          "coverage_priority": 2,
+          "replacement_roles": ["MACHINE_OPERATOR", "SHIFT_SUPERVISOR"]
+        },
+        {
+          "code": "MACHINE_OPERATOR",
+          "name": "Machine Operator",
+          "description": "Production machinery operation",
+          "department": "PRODUCTION_OPERATIONS",
+          "award_classification": "Manufacturing worker level 3",
+          "base_hourly_rate": 27.20,
+          "required_qualifications": ["MACHINE_OPERATION", "OH&S_TRAINING"],
+          "coverage_priority": 3,
+          "replacement_roles": ["PRODUCTION_WORKER", "SENIOR_MACHINE_OPERATOR"]
+        },
+        {
+          "code": "PRODUCTION_WORKER",
+          "name": "Production Worker",
+          "description": "General production and assembly work",
+          "department": "PRODUCTION_OPERATIONS",
+          "award_classification": "Manufacturing worker level 2",
+          "base_hourly_rate": 24.80,
+          "required_qualifications": ["OH&S_INDUCTION", "BASIC_TRAINING"],
+          "coverage_priority": 4,
+          "replacement_roles": ["MACHINE_OPERATOR", "ASSEMBLY_WORKER"]
+        },
+        {
+          "code": "ASSEMBLY_WORKER",
+          "name": "Assembly Worker",
+          "description": "Product assembly and finishing operations",
+          "department": "PRODUCTION_OPERATIONS",
+          "award_classification": "Manufacturing worker level 2",
+          "base_hourly_rate": 24.80,
+          "required_qualifications": ["ASSEMBLY_TRAINING", "QUALITY_AWARENESS"],
+          "coverage_priority": 4,
+          "replacement_roles": ["PRODUCTION_WORKER", "MACHINE_OPERATOR"]
+        },
+        {
+          "code": "QUALITY_INSPECTOR",
+          "name": "Quality Control Inspector",
+          "description": "Product inspection and testing",
+          "department": "QUALITY_ASSURANCE",
+          "award_classification": "Technical officer level 2",
+          "base_hourly_rate": 31.40,
+          "required_qualifications": ["QUALITY_SYSTEMS", "INSPECTION_PROCEDURES"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_TECHNICIAN", "QUALITY_SUPERVISOR"]
+        },
+        {
+          "code": "LABORATORY_TECHNICIAN",
+          "name": "Laboratory Technician",
+          "description": "Testing and analysis operations",
+          "department": "QUALITY_ASSURANCE",
+          "award_classification": "Technical officer level 2",
+          "base_hourly_rate": 31.40,
+          "required_qualifications": ["LAB_PROCEDURES", "ANALYTICAL_SKILLS"],
+          "coverage_priority": 3,
+          "replacement_roles": ["QUALITY_INSPECTOR"]
+        },
+        {
+          "code": "WAREHOUSE_SUPERVISOR",
+          "name": "Warehouse Supervisor",
+          "description": "Warehouse operations and logistics management",
+          "department": "LOGISTICS_WAREHOUSE",
+          "award_classification": "Manufacturing worker level 4",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["LOGISTICS_EXPERIENCE", "INVENTORY_SYSTEMS"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_WAREHOUSE_OPERATOR", "FORKLIFT_OPERATOR"]
+        },
+        {
+          "code": "FORKLIFT_OPERATOR",
+          "name": "Forklift Operator",
+          "description": "Materials handling and warehouse operations",
+          "department": "LOGISTICS_WAREHOUSE",
+          "award_classification": "Manufacturing worker level 3",
+          "base_hourly_rate": 27.20,
+          "required_qualifications": ["FORKLIFT_LICENSE", "MANUAL_HANDLING"],
+          "coverage_priority": 3,
+          "replacement_roles": ["WAREHOUSE_OPERATOR", "SENIOR_WAREHOUSE_OPERATOR"]
+        },
+        {
+          "code": "WAREHOUSE_OPERATOR",
+          "name": "Warehouse Operator",
+          "description": "General warehouse and dispatch operations",
+          "department": "LOGISTICS_WAREHOUSE",
+          "award_classification": "Manufacturing worker level 2",
+          "base_hourly_rate": 24.80,
+          "required_qualifications": ["MANUAL_HANDLING", "BASIC_COMPUTER"],
+          "coverage_priority": 4,
+          "replacement_roles": ["FORKLIFT_OPERATOR", "PRODUCTION_WORKER"]
+        },
+        {
+          "code": "MAINTENANCE_TECHNICIAN",
+          "name": "Maintenance Technician",
+          "description": "Equipment maintenance and repair",
+          "department": "MAINTENANCE_ENGINEERING",
+          "award_classification": "Tradesperson level 2",
+          "base_hourly_rate": 36.80,
+          "required_qualifications": ["TRADE_CERTIFICATION", "MAINTENANCE_SYSTEMS"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_MAINTENANCE_TECH", "ELECTRICAL_TECHNICIAN"]
+        },
+        {
+          "code": "ELECTRICAL_TECHNICIAN",
+          "name": "Electrical Technician",
+          "description": "Electrical systems maintenance and installation",
+          "department": "MAINTENANCE_ENGINEERING",
+          "award_classification": "Tradesperson level 2",
+          "base_hourly_rate": 36.80,
+          "required_qualifications": ["ELECTRICAL_LICENSE", "INDUSTRIAL_ELECTRICAL"],
+          "coverage_priority": 2,
+          "replacement_roles": ["MAINTENANCE_TECHNICIAN", "INSTRUMENTATION_TECH"]
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Required qualifications, certifications, and safety training",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "OH&S_INDUCTION",
+          "name": "Occupational Health & Safety Induction",
+          "description": "Mandatory workplace safety induction",
+          "mandatory_for_roles": ["ALL_MANUFACTURING_ROLES"],
+          "renewal_period": "ANNUAL",
+          "skill_type": "SAFETY",
+          "critical_for_operations": true
+        },
+        {
+          "code": "FORKLIFT_LICENSE",
+          "name": "Forklift Operator License",
+          "description": "Licensed forklift operation",
+          "mandatory_for_roles": ["FORKLIFT_OPERATOR", "WAREHOUSE_SUPERVISOR"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "EQUIPMENT",
+          "critical_for_operations": true
+        },
+        {
+          "code": "MACHINE_OPERATION",
+          "name": "Machine Operation Certification",
+          "description": "Certified operation of production machinery",
+          "mandatory_for_roles": ["MACHINE_OPERATOR", "SENIOR_MACHINE_OPERATOR"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "TECHNICAL"
+        },
+        {
+          "code": "QUALITY_SYSTEMS",
+          "name": "Quality Management Systems",
+          "description": "ISO 9001 and quality system knowledge",
+          "mandatory_for_roles": ["QUALITY_INSPECTOR", "QUALITY_SUPERVISOR", "LABORATORY_TECHNICIAN"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "CERTIFICATION"
+        },
+        {
+          "code": "ELECTRICAL_LICENSE",
+          "name": "Electrical Work License",
+          "description": "Licensed electrical work certification",
+          "mandatory_for_roles": ["ELECTRICAL_TECHNICIAN"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "TRADE_LICENSE",
+          "critical_for_operations": true
+        },
+        {
+          "code": "TRADE_CERTIFICATION",
+          "name": "Trade Qualification Certificate",
+          "description": "Formal trade qualification (Certificate III/IV)",
+          "mandatory_for_roles": ["MAINTENANCE_TECHNICIAN", "ELECTRICAL_TECHNICIAN"],
+          "renewal_period": "PERMANENT",
+          "skill_type": "QUALIFICATION"
+        },
+        {
+          "code": "MANUAL_HANDLING",
+          "name": "Manual Handling Training",
+          "description": "Safe lifting and manual handling practices",
+          "mandatory_for_roles": ["WAREHOUSE_OPERATOR", "FORKLIFT_OPERATOR", "PRODUCTION_WORKER"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "DANGEROUS_GOODS",
+          "name": "Dangerous Goods Handling",
+          "description": "Hazardous materials handling certification",
+          "mandatory_for_roles": ["WAREHOUSE_SUPERVISOR", "DISPATCH_OPERATOR"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "CLEAN_ROOM_CERTIFICATION",
+          "name": "Clean Room Operations",
+          "description": "Controlled environment operations training",
+          "mandatory_for_roles": ["CLEAN_ROOM_OPERATORS"],
+          "renewal_period": "ANNUAL",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "FIRST_AID",
+          "name": "Workplace First Aid",
+          "description": "First aid and emergency response training",
+          "mandatory_for_roles": ["SHIFT_SUPERVISOR", "PRODUCTION_MANAGER"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "continuous_production": {
+      "name": "Continuous Production Facility",
+      "description": "24/7 manufacturing operations with rotating shifts",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "06:00-14:00",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "SENIOR_MACHINE_OPERATOR", "minimum": 2},
+            {"role": "MACHINE_OPERATOR", "minimum": 4},
+            {"role": "PRODUCTION_WORKER", "minimum": 6},
+            {"role": "QUALITY_INSPECTOR", "minimum": 1},
+            {"role": "MAINTENANCE_TECHNICIAN", "minimum": 2},
+            {"role": "FORKLIFT_OPERATOR", "minimum": 2}
+          ]
+        },
+        "afternoon_shift": {
+          "shift_hours": "14:00-22:00",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "SENIOR_MACHINE_OPERATOR", "minimum": 2},
+            {"role": "MACHINE_OPERATOR", "minimum": 3},
+            {"role": "PRODUCTION_WORKER", "minimum": 4},
+            {"role": "QUALITY_INSPECTOR", "minimum": 1},
+            {"role": "MAINTENANCE_TECHNICIAN", "minimum": 1},
+            {"role": "FORKLIFT_OPERATOR", "minimum": 1}
+          ]
+        },
+        "night_shift": {
+          "shift_hours": "22:00-06:00",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "SENIOR_MACHINE_OPERATOR", "minimum": 1},
+            {"role": "MACHINE_OPERATOR", "minimum": 2},
+            {"role": "PRODUCTION_WORKER", "minimum": 3},
+            {"role": "MAINTENANCE_TECHNICIAN", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "assembly_line_operation": {
+      "name": "Assembly Line Manufacturing",
+      "description": "Product assembly with quality control",
+      "minimum_coverage": {
+        "standard_shift": {
+          "shift_hours": "07:00-15:30",
+          "roles_required": [
+            {"role": "PRODUCTION_MANAGER", "minimum": 1},
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "ASSEMBLY_WORKER", "minimum": 8},
+            {"role": "QUALITY_INSPECTOR", "minimum": 2},
+            {"role": "WAREHOUSE_OPERATOR", "minimum": 2},
+            {"role": "FORKLIFT_OPERATOR", "minimum": 1}
+          ]
+        },
+        "overtime_shift": {
+          "shift_hours": "15:30-19:30",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "ASSEMBLY_WORKER", "minimum": 4},
+            {"role": "QUALITY_INSPECTOR", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "warehouse_distribution": {
+      "name": "Warehouse & Distribution Centre",
+      "description": "Materials handling and logistics operations",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "06:00-14:30",
+          "roles_required": [
+            {"role": "WAREHOUSE_SUPERVISOR", "minimum": 1},
+            {"role": "FORKLIFT_OPERATOR", "minimum": 3},
+            {"role": "WAREHOUSE_OPERATOR", "minimum": 6}
+          ]
+        },
+        "afternoon_shift": {
+          "shift_hours": "14:00-22:30",
+          "roles_required": [
+            {"role": "WAREHOUSE_SUPERVISOR", "minimum": 1},
+            {"role": "FORKLIFT_OPERATOR", "minimum": 2},
+            {"role": "WAREHOUSE_OPERATOR", "minimum": 4}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 2.0,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "afternoon_shift": {
+      "time_range": "14:00-22:00",
+      "multiplier": 1.15,
+      "applies_to": "ALL_ROLES"
+    },
+    "night_shift": {
+      "time_range": "22:00-06:00",
+      "multiplier": 1.30,
+      "applies_to": "ALL_ROLES"
+    },
+    "overtime_weekday": {
+      "after_hours": 8,
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "overtime_weekend": {
+      "multiplier": 2.0,
+      "applies_to": "ALL_ROLES"
+    }
+  },
+  "break_requirements": {
+    "meal_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": true,
+      "timing": "Between 4th and 6th hour"
+    },
+    "rest_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Mid-shift"
+    },
+    "additional_break_10hr": {
+      "shift_duration_minimum": "10_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Additional break for extended shifts"
+    }
+  },
+  "shift_patterns": {
+    "rotating_12hr": {
+      "name": "12-Hour Rotating Shifts",
+      "pattern": "2_days_2_nights_4_off",
+      "shift_length": "12_HOURS",
+      "rotation_cycle": "8_WEEKS"
+    },
+    "continental_shifts": {
+      "name": "Continental Shift Pattern",
+      "pattern": "4_days_4_nights_4_off",
+      "shift_length": "12_HOURS",
+      "rotation_cycle": "12_WEEKS"
+    },
+    "standard_shifts": {
+      "name": "Standard 8-Hour Shifts",
+      "pattern": "fixed_shifts",
+      "shift_length": "8_HOURS",
+      "day_start": "06:00",
+      "afternoon_start": "14:00",
+      "night_start": "22:00"
+    }
+  },
+  "production_requirements": {
+    "line_efficiency": {
+      "minimum_staffing_percentage": 80,
+      "optimal_staffing_percentage": 95,
+      "maximum_efficiency_threshold": 98
+    },
+    "quality_control": {
+      "inspector_to_worker_ratio": "1:10",
+      "mandatory_inspection_points": ["start_of_shift", "mid_shift", "end_of_shift"]
+    },
+    "maintenance_windows": {
+      "planned_maintenance": "Sunday_night_shift",
+      "emergency_response_time": "30_MINUTES",
+      "critical_equipment_backup": "required"
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2020-02-27"
+  }
+}

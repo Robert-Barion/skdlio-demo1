@@ -1,0 +1,568 @@
+{
+  "industry": {
+    "name": "Healthcare",
+    "code": "HEALTHCARE",
+    "description": "Hospitals, aged care facilities, medical centres, allied health services, and healthcare support services",
+    "modern_award": "Health Services Award 2020",
+    "award_code": "MA000011"
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Healthcare service areas and clinical departments",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "GENERAL_WARD",
+          "name": "General Ward",
+          "description": "Standard inpatient care areas",
+          "capacity_based": true,
+          "coverage_multiplier": 1.0,
+          "patient_ratio_required": true,
+          "special_requirements": ["AHPRA_REGISTRATION"]
+        },
+        {
+          "code": "ICU_CCU",
+          "name": "Intensive Care Unit",
+          "description": "Critical care and intensive care units",
+          "capacity_based": true,
+          "coverage_multiplier": 2.0,
+          "patient_ratio_required": true,
+          "special_requirements": ["ICU_CERTIFICATION", "AHPRA_REGISTRATION"]
+        },
+        {
+          "code": "EMERGENCY_DEPT",
+          "name": "Emergency Department",
+          "description": "Emergency and trauma care",
+          "capacity_based": false,
+          "coverage_multiplier": 1.8,
+          "patient_ratio_required": false,
+          "special_requirements": ["EMERGENCY_CERTIFICATION", "TRAUMA_TRAINING"]
+        },
+        {
+          "code": "OPERATING_THEATRE",
+          "name": "Operating Theatre",
+          "description": "Surgical suites and recovery areas",
+          "capacity_based": false,
+          "coverage_multiplier": 1.5,
+          "patient_ratio_required": false,
+          "special_requirements": ["THEATRE_CERTIFICATION", "STERILE_TECHNIQUE"]
+        },
+        {
+          "code": "MATERNITY_WARD",
+          "name": "Maternity Ward",
+          "description": "Obstetrics and birthing suites",
+          "capacity_based": true,
+          "coverage_multiplier": 1.3,
+          "patient_ratio_required": true,
+          "special_requirements": ["MIDWIFERY_CERTIFICATION"]
+        },
+        {
+          "code": "MENTAL_HEALTH",
+          "name": "Mental Health Unit",
+          "description": "Psychiatric and mental health services",
+          "capacity_based": true,
+          "coverage_multiplier": 1.4,
+          "patient_ratio_required": true,
+          "special_requirements": ["MENTAL_HEALTH_CERTIFICATION"]
+        },
+        {
+          "code": "AGED_CARE",
+          "name": "Aged Care Facility",
+          "description": "Residential aged care and dementia units",
+          "capacity_based": true,
+          "coverage_multiplier": 0.8,
+          "patient_ratio_required": true,
+          "special_requirements": ["AGED_CARE_CERTIFICATE"]
+        },
+        {
+          "code": "OUTPATIENTS",
+          "name": "Outpatient Clinics",
+          "description": "Day clinics and specialist consultations",
+          "capacity_based": false,
+          "coverage_multiplier": 0.6,
+          "patient_ratio_required": false,
+          "special_requirements": ["CLINIC_EXPERIENCE"]
+        },
+        {
+          "code": "PATHOLOGY_LAB",
+          "name": "Pathology Laboratory",
+          "description": "Laboratory and diagnostic services",
+          "capacity_based": false,
+          "coverage_multiplier": 0.7,
+          "patient_ratio_required": false,
+          "special_requirements": ["LAB_CERTIFICATION"]
+        },
+        {
+          "code": "RADIOLOGY",
+          "name": "Medical Imaging",
+          "description": "X-ray, CT, MRI, and imaging services",
+          "capacity_based": false,
+          "coverage_multiplier": 0.5,
+          "patient_ratio_required": false,
+          "special_requirements": ["RADIATION_LICENSE"]
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Clinical and support service departments",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "NURSING_SERVICES",
+          "name": "Nursing Services",
+          "description": "Direct patient care nursing",
+          "departments": ["INPATIENT_NURSING", "CRITICAL_CARE", "COMMUNITY_NURSING"],
+          "modern_award_classification": "Health Professional Employee"
+        },
+        {
+          "code": "MEDICAL_SERVICES",
+          "name": "Medical Services",
+          "description": "Medical officers and specialists",
+          "departments": ["MEDICAL_OFFICERS", "SPECIALISTS", "REGISTRARS"],
+          "modern_award_classification": "Medical Practitioner"
+        },
+        {
+          "code": "ALLIED_HEALTH",
+          "name": "Allied Health",
+          "description": "Physiotherapy, occupational therapy, social work",
+          "departments": ["PHYSIOTHERAPY", "OCCUPATIONAL_THERAPY", "SOCIAL_WORK"],
+          "modern_award_classification": "Health Professional Employee"
+        },
+        {
+          "code": "SUPPORT_SERVICES",
+          "name": "Support Services",
+          "description": "Healthcare support and administration",
+          "departments": ["PATIENT_SERVICES", "ADMINISTRATION", "MAINTENANCE"],
+          "modern_award_classification": "Health Services Employee"
+        },
+        {
+          "code": "ANCILLARY_SERVICES",
+          "name": "Ancillary Services",
+          "description": "Food services, cleaning, transport",
+          "departments": ["FOOD_SERVICES", "CLEANING", "PATIENT_TRANSPORT"],
+          "modern_award_classification": "Health Services Employee"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific healthcare positions and clinical roles",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "NURSE_UNIT_MANAGER",
+          "name": "Nurse Unit Manager",
+          "description": "Senior nursing management and clinical leadership",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Professional Employee Level 3",
+          "base_hourly_rate": 45.20,
+          "required_qualifications": ["AHPRA_REGISTRATION", "MANAGEMENT_QUALIFICATION"],
+          "coverage_priority": 1,
+          "replacement_roles": ["CLINICAL_NURSE_SPECIALIST", "REGISTERED_NURSE_GRADE_2"]
+        },
+        {
+          "code": "CLINICAL_NURSE_SPECIALIST",
+          "name": "Clinical Nurse Specialist",
+          "description": "Advanced practice nursing in specialty areas",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Professional Employee Level 2",
+          "base_hourly_rate": 42.50,
+          "required_qualifications": ["AHPRA_REGISTRATION", "SPECIALTY_CERTIFICATION"],
+          "coverage_priority": 2,
+          "replacement_roles": ["REGISTERED_NURSE_GRADE_2", "REGISTERED_NURSE_GRADE_1"]
+        },
+        {
+          "code": "REGISTERED_NURSE_GRADE_2",
+          "name": "Registered Nurse Grade 2",
+          "description": "Senior registered nurse with additional responsibilities",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Professional Employee Level 1 Grade 2",
+          "base_hourly_rate": 39.80,
+          "required_qualifications": ["AHPRA_REGISTRATION", "CLINICAL_EXPERIENCE"],
+          "coverage_priority": 2,
+          "replacement_roles": ["REGISTERED_NURSE_GRADE_1", "CLINICAL_NURSE_SPECIALIST"]
+        },
+        {
+          "code": "REGISTERED_NURSE_GRADE_1",
+          "name": "Registered Nurse Grade 1",
+          "description": "Registered nurse providing direct patient care",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Professional Employee Level 1 Grade 1",
+          "base_hourly_rate": 36.20,
+          "required_qualifications": ["AHPRA_REGISTRATION"],
+          "coverage_priority": 3,
+          "replacement_roles": ["ENROLLED_NURSE_GRADE_2", "REGISTERED_NURSE_GRADE_2"]
+        },
+        {
+          "code": "ENROLLED_NURSE_GRADE_2",
+          "name": "Enrolled Nurse Grade 2",
+          "description": "Senior enrolled nurse with medication endorsement",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Services Employee Level 4 Grade 2",
+          "base_hourly_rate": 32.10,
+          "required_qualifications": ["EN_REGISTRATION", "MEDICATION_ENDORSEMENT"],
+          "coverage_priority": 3,
+          "replacement_roles": ["ENROLLED_NURSE_GRADE_1", "REGISTERED_NURSE_GRADE_1"]
+        },
+        {
+          "code": "ENROLLED_NURSE_GRADE_1",
+          "name": "Enrolled Nurse Grade 1",
+          "description": "Enrolled nurse providing supervised patient care",
+          "department": "NURSING_SERVICES",
+          "award_classification": "Health Services Employee Level 4 Grade 1",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["EN_REGISTRATION"],
+          "coverage_priority": 4,
+          "replacement_roles": ["CARE_ASSISTANT_GRADE_3", "ENROLLED_NURSE_GRADE_2"]
+        },
+        {
+          "code": "CARE_ASSISTANT_GRADE_3",
+          "name": "Personal Care Assistant Grade 3",
+          "description": "Senior care assistant with additional responsibilities",
+          "department": "SUPPORT_SERVICES",
+          "award_classification": "Health Services Employee Level 3 Grade 3",
+          "base_hourly_rate": 27.40,
+          "required_qualifications": ["CERT_III_INDIVIDUAL_SUPPORT"],
+          "coverage_priority": 4,
+          "replacement_roles": ["CARE_ASSISTANT_GRADE_2", "ENROLLED_NURSE_GRADE_1"]
+        },
+        {
+          "code": "CARE_ASSISTANT_GRADE_2",
+          "name": "Personal Care Assistant Grade 2",
+          "description": "Personal care and basic nursing assistance",
+          "department": "SUPPORT_SERVICES",
+          "award_classification": "Health Services Employee Level 3 Grade 2",
+          "base_hourly_rate": 25.80,
+          "required_qualifications": ["CERT_III_INDIVIDUAL_SUPPORT"],
+          "coverage_priority": 5,
+          "replacement_roles": ["CARE_ASSISTANT_GRADE_1", "CARE_ASSISTANT_GRADE_3"]
+        },
+        {
+          "code": "CARE_ASSISTANT_GRADE_1",
+          "name": "Personal Care Assistant Grade 1",
+          "description": "Basic personal care and support services",
+          "department": "SUPPORT_SERVICES",
+          "award_classification": "Health Services Employee Level 3 Grade 1",
+          "base_hourly_rate": 24.20,
+          "required_qualifications": ["CERT_III_INDIVIDUAL_SUPPORT"],
+          "coverage_priority": 5,
+          "replacement_roles": ["CARE_ASSISTANT_GRADE_2"]
+        },
+        {
+          "code": "MEDICAL_OFFICER",
+          "name": "Medical Officer",
+          "description": "Qualified medical practitioner",
+          "department": "MEDICAL_SERVICES",
+          "award_classification": "Medical Practitioner Level 1",
+          "base_hourly_rate": 85.50,
+          "required_qualifications": ["MEDICAL_REGISTRATION", "MEDICAL_DEGREE"],
+          "coverage_priority": 1,
+          "replacement_roles": ["REGISTRAR", "CONSULTANT"]
+        },
+        {
+          "code": "REGISTRAR",
+          "name": "Medical Registrar",
+          "description": "Specialist medical training position",
+          "department": "MEDICAL_SERVICES",
+          "award_classification": "Medical Practitioner Level 2",
+          "base_hourly_rate": 72.20,
+          "required_qualifications": ["MEDICAL_REGISTRATION", "SPECIALTY_TRAINING"],
+          "coverage_priority": 2,
+          "replacement_roles": ["MEDICAL_OFFICER", "CONSULTANT"]
+        },
+        {
+          "code": "PHYSIOTHERAPIST",
+          "name": "Physiotherapist",
+          "description": "Physical rehabilitation and therapy services",
+          "department": "ALLIED_HEALTH",
+          "award_classification": "Health Professional Employee Level 1",
+          "base_hourly_rate": 36.20,
+          "required_qualifications": ["AHPRA_PHYSIO_REGISTRATION"],
+          "coverage_priority": 3,
+          "replacement_roles": ["PHYSIO_ASSISTANT"]
+        },
+        {
+          "code": "OCCUPATIONAL_THERAPIST",
+          "name": "Occupational Therapist",
+          "description": "Functional assessment and rehabilitation",
+          "department": "ALLIED_HEALTH",
+          "award_classification": "Health Professional Employee Level 1",
+          "base_hourly_rate": 36.20,
+          "required_qualifications": ["AHPRA_OT_REGISTRATION"],
+          "coverage_priority": 3,
+          "replacement_roles": ["OT_ASSISTANT"]
+        },
+        {
+          "code": "SOCIAL_WORKER",
+          "name": "Social Worker",
+          "description": "Psychosocial support and case management",
+          "department": "ALLIED_HEALTH",
+          "award_classification": "Health Professional Employee Level 1",
+          "base_hourly_rate": 36.20,
+          "required_qualifications": ["SOCIAL_WORK_QUALIFICATION"],
+          "coverage_priority": 4,
+          "replacement_roles": ["CASE_MANAGER"]
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Professional registrations and clinical certifications",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "AHPRA_REGISTRATION",
+          "name": "AHPRA Registration - Nursing",
+          "description": "Australian Health Practitioner Regulation Agency registration",
+          "mandatory_for_roles": ["NURSE_UNIT_MANAGER", "CLINICAL_NURSE_SPECIALIST", "REGISTERED_NURSE_GRADE_2", "REGISTERED_NURSE_GRADE_1"],
+          "renewal_period": "ANNUAL",
+          "regulatory_body": "AHPRA",
+          "critical_for_operations": true
+        },
+        {
+          "code": "EN_REGISTRATION",
+          "name": "Enrolled Nurse Registration",
+          "description": "AHPRA registration for enrolled nurses",
+          "mandatory_for_roles": ["ENROLLED_NURSE_GRADE_2", "ENROLLED_NURSE_GRADE_1"],
+          "renewal_period": "ANNUAL",
+          "regulatory_body": "AHPRA",
+          "critical_for_operations": true
+        },
+        {
+          "code": "MEDICAL_REGISTRATION",
+          "name": "Medical Practitioner Registration",
+          "description": "AHPRA registration for medical practitioners",
+          "mandatory_for_roles": ["MEDICAL_OFFICER", "REGISTRAR"],
+          "renewal_period": "ANNUAL",
+          "regulatory_body": "AHPRA",
+          "critical_for_operations": true
+        },
+        {
+          "code": "CERT_III_INDIVIDUAL_SUPPORT",
+          "name": "Certificate III in Individual Support",
+          "description": "Aged care and disability support qualification",
+          "mandatory_for_roles": ["CARE_ASSISTANT_GRADE_3", "CARE_ASSISTANT_GRADE_2", "CARE_ASSISTANT_GRADE_1"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "VOCATIONAL"
+        },
+        {
+          "code": "CPR_CERTIFICATION",
+          "name": "Cardiopulmonary Resuscitation",
+          "description": "Current CPR certification",
+          "mandatory_for_roles": ["ALL_CLINICAL_STAFF"],
+          "renewal_period": "ANNUAL",
+          "skill_type": "SAFETY",
+          "critical_for_operations": true
+        },
+        {
+          "code": "MEDICATION_ENDORSEMENT",
+          "name": "Medication Administration Endorsement",
+          "description": "Endorsement for medication administration",
+          "mandatory_for_roles": ["ENROLLED_NURSE_GRADE_2"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "CLINICAL"
+        },
+        {
+          "code": "ICU_CERTIFICATION",
+          "name": "Critical Care Certification",
+          "description": "Intensive care unit specialization",
+          "mandatory_for_roles": ["ICU_NURSES"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "MENTAL_HEALTH_CERTIFICATION",
+          "name": "Mental Health Nursing Certification",
+          "description": "Mental health and psychiatric nursing qualification",
+          "mandatory_for_roles": ["MENTAL_HEALTH_NURSES"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "AGED_CARE_CERTIFICATE",
+          "name": "Aged Care Specialization",
+          "description": "Specialized training in aged care services",
+          "mandatory_for_roles": ["AGED_CARE_STAFF"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SPECIALIZATION"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "acute_hospital_ward": {
+      "name": "Acute Hospital Ward",
+      "description": "General medical/surgical inpatient ward",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "07:00-15:30",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 3, "patient_ratio": "1:6"},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 2, "patient_ratio": "1:8"},
+            {"role": "CARE_ASSISTANT_GRADE_2", "minimum": 2, "patient_ratio": "1:10"}
+          ]
+        },
+        "afternoon_shift": {
+          "shift_hours": "13:30-22:00",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 2, "patient_ratio": "1:8"},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 2, "patient_ratio": "1:10"},
+            {"role": "CARE_ASSISTANT_GRADE_1", "minimum": 1, "patient_ratio": "1:12"}
+          ]
+        },
+        "night_shift": {
+          "shift_hours": "21:30-08:00",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 1, "patient_ratio": "1:10"},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 1, "patient_ratio": "1:12"},
+            {"role": "CARE_ASSISTANT_GRADE_1", "minimum": 1, "patient_ratio": "1:15"}
+          ]
+        }
+      }
+    },
+    "aged_care_facility": {
+      "name": "Residential Aged Care",
+      "description": "24-hour residential aged care facility",
+      "minimum_coverage": {
+        "morning_shift": {
+          "shift_hours": "07:00-15:00",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 1, "resident_ratio": "1:25"},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 2, "resident_ratio": "1:15"},
+            {"role": "CARE_ASSISTANT_GRADE_2", "minimum": 4, "resident_ratio": "1:8"}
+          ]
+        },
+        "afternoon_shift": {
+          "shift_hours": "15:00-23:00",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 1, "resident_ratio": "1:30"},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 1, "resident_ratio": "1:20"},
+            {"role": "CARE_ASSISTANT_GRADE_1", "minimum": 3, "resident_ratio": "1:10"}
+          ]
+        },
+        "night_shift": {
+          "shift_hours": "23:00-07:00",
+          "roles_required": [
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 1, "resident_ratio": "1:40"},
+            {"role": "CARE_ASSISTANT_GRADE_1", "minimum": 2, "resident_ratio": "1:20"}
+          ]
+        }
+      }
+    },
+    "emergency_department": {
+      "name": "Emergency Department",
+      "description": "24-hour emergency medical services",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "07:00-19:00",
+          "roles_required": [
+            {"role": "MEDICAL_OFFICER", "minimum": 2},
+            {"role": "REGISTERED_NURSE_GRADE_2", "minimum": 4},
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 2},
+            {"role": "ENROLLED_NURSE_GRADE_1", "minimum": 1}
+          ]
+        },
+        "night_shift": {
+          "shift_hours": "19:00-07:00",
+          "roles_required": [
+            {"role": "MEDICAL_OFFICER", "minimum": 1},
+            {"role": "REGISTERED_NURSE_GRADE_2", "minimum": 2},
+            {"role": "REGISTERED_NURSE_GRADE_1", "minimum": 2}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 1.75,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "afternoon_shift": {
+      "time_range": "13:30-22:00",
+      "multiplier": 1.125,
+      "applies_to": "NURSING_STAFF"
+    },
+    "night_shift": {
+      "time_range": "22:00-06:00",
+      "multiplier": 1.15,
+      "applies_to": "ALL_CLINICAL_STAFF"
+    },
+    "permanent_night": {
+      "description": "Permanent night shift workers",
+      "multiplier": 1.30,
+      "applies_to": "PERMANENT_NIGHT_STAFF"
+    }
+  },
+  "break_requirements": {
+    "meal_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": true,
+      "timing": "Between 4th and 6th hour"
+    },
+    "rest_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Mid-shift"
+    },
+    "additional_break_12hr": {
+      "shift_duration_minimum": "10_HOURS",
+      "break_duration": "20_MINUTES",
+      "mandatory": true,
+      "coverage_required": true,
+      "timing": "Additional break for shifts over 10 hours"
+    }
+  },
+  "on_call_requirements": {
+    "medical_on_call": {
+      "roles": ["MEDICAL_OFFICER", "REGISTRAR"],
+      "response_time": "30_MINUTES",
+      "coverage": "24/7",
+      "minimum_staff": 1
+    },
+    "nursing_management": {
+      "roles": ["NURSE_UNIT_MANAGER", "CLINICAL_NURSE_SPECIALIST"],
+      "response_time": "60_MINUTES", 
+      "coverage": "After hours and weekends",
+      "minimum_staff": 1
+    }
+  },
+  "patient_ratios": {
+    "general_ward": {
+      "registered_nurse": "1:6_day_1:8_evening_1:10_night",
+      "enrolled_nurse": "1:8_day_1:10_evening_1:12_night"
+    },
+    "intensive_care": {
+      "registered_nurse": "1:2_day_1:2_evening_1:3_night"
+    },
+    "aged_care": {
+      "registered_nurse": "1:25_day_1:30_evening_1:40_night",
+      "care_assistant": "1:8_day_1:10_evening_1:20_night"
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2020-02-27"
+  }
+}

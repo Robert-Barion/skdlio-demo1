@@ -1,0 +1,569 @@
+{
+  "industry": {
+    "name": "Security Services",
+    "code": "SECURITY",
+    "description": "Security guard services, patrol operations, event security, loss prevention, and protective services",
+    "modern_award": "Security Services Industry Award 2020",
+    "award_code": "MA000016"
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Security service locations and operational zones",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "CORPORATE_OFFICE",
+          "name": "Corporate Office Building",
+          "description": "Business and office building security",
+          "capacity_based": false,
+          "coverage_multiplier": 1.0,
+          "special_requirements": ["SECURITY_LICENSE", "ACCESS_CONTROL"]
+        },
+        {
+          "code": "RETAIL_CENTRE",
+          "name": "Shopping Centre/Mall",
+          "description": "Retail complex and shopping centre security",
+          "capacity_based": true,
+          "coverage_multiplier": 1.2,
+          "special_requirements": ["CROWD_CONTROL", "LOSS_PREVENTION"]
+        },
+        {
+          "code": "INDUSTRIAL_SITE",
+          "name": "Industrial Facility",
+          "description": "Manufacturing and industrial site security",
+          "capacity_based": false,
+          "coverage_multiplier": 0.8,
+          "special_requirements": ["INDUSTRIAL_SAFETY", "PERIMETER_SECURITY"]
+        },
+        {
+          "code": "CONSTRUCTION_SITE",
+          "name": "Construction Site Security",
+          "description": "Building site and construction project security",
+          "capacity_based": false,
+          "coverage_multiplier": 0.6,
+          "special_requirements": ["WHITE_CARD", "SITE_SECURITY"]
+        },
+        {
+          "code": "EVENT_VENUE",
+          "name": "Event & Entertainment Venue",
+          "description": "Concerts, sports, and entertainment events",
+          "capacity_based": true,
+          "coverage_multiplier": 1.5,
+          "special_requirements": ["CROWD_CONTROL", "EVENT_SECURITY"]
+        },
+        {
+          "code": "HEALTHCARE_FACILITY",
+          "name": "Hospital & Healthcare",
+          "description": "Medical facility and hospital security",
+          "capacity_based": false,
+          "coverage_multiplier": 1.1,
+          "special_requirements": ["HEALTHCARE_SECURITY", "DE_ESCALATION"]
+        },
+        {
+          "code": "EDUCATIONAL_FACILITY",
+          "name": "School & University",
+          "description": "Educational institution security",
+          "capacity_based": true,
+          "coverage_multiplier": 0.9,
+          "special_requirements": ["CHILD_PROTECTION", "CAMPUS_SECURITY"]
+        },
+        {
+          "code": "MOBILE_PATROL",
+          "name": "Mobile Patrol Route",
+          "description": "Vehicle-based patrol and response services",
+          "capacity_based": true,
+          "coverage_multiplier": 1.3,
+          "special_requirements": ["DRIVER_LICENSE", "PATROL_PROCEDURES"]
+        },
+        {
+          "code": "ALARM_RESPONSE",
+          "name": "Alarm Response Zone",
+          "description": "Emergency alarm response and investigation",
+          "capacity_based": true,
+          "coverage_multiplier": 1.4,
+          "special_requirements": ["RAPID_RESPONSE", "INVESTIGATION_SKILLS"]
+        },
+        {
+          "code": "CASH_IN_TRANSIT",
+          "name": "Cash in Transit",
+          "description": "Armoured vehicle and cash transport security",
+          "capacity_based": false,
+          "coverage_multiplier": 2.0,
+          "special_requirements": ["ARMED_GUARD_LICENSE", "CASH_HANDLING"]
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Security service specializations and operational departments",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "STATIC_SECURITY",
+          "name": "Static Security Services",
+          "description": "Fixed-post security and access control",
+          "departments": ["RECEPTION_SECURITY", "PERIMETER_CONTROL", "ACCESS_MONITORING"],
+          "modern_award_classification": "Security employee"
+        },
+        {
+          "code": "MOBILE_SERVICES",
+          "name": "Mobile Security Services",
+          "description": "Patrol and response operations",
+          "departments": ["MOBILE_PATROL", "ALARM_RESPONSE", "RAPID_RESPONSE"],
+          "modern_award_classification": "Security employee level 2"
+        },
+        {
+          "code": "EVENT_SECURITY",
+          "name": "Event Security Services",
+          "description": "Crowd control and event management",
+          "departments": ["CROWD_CONTROL", "VIP_PROTECTION", "EVENT_COORDINATION"],
+          "modern_award_classification": "Security employee level 3"
+        },
+        {
+          "code": "LOSS_PREVENTION",
+          "name": "Loss Prevention Services",
+          "description": "Retail security and theft prevention",
+          "departments": ["STORE_DETECTIVE", "SURVEILLANCE", "INVESTIGATION"],
+          "modern_award_classification": "Security employee level 2"
+        },
+        {
+          "code": "SPECIALIZED_SECURITY",
+          "name": "Specialized Security Services",
+          "description": "High-risk and specialized security operations",
+          "departments": ["CASH_TRANSPORT", "EXECUTIVE_PROTECTION", "GOVERNMENT_SECURITY"],
+          "modern_award_classification": "Security employee level 4"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific security positions and responsibility levels",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "SECURITY_MANAGER",
+          "name": "Security Operations Manager",
+          "description": "Overall security operations management",
+          "department": "MANAGEMENT",
+          "award_classification": "Security employee level 5",
+          "base_hourly_rate": 35.80,
+          "required_qualifications": ["SECURITY_LICENSE", "MANAGEMENT_EXPERIENCE"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SHIFT_SUPERVISOR", "SENIOR_SECURITY_OFFICER"]
+        },
+        {
+          "code": "SHIFT_SUPERVISOR",
+          "name": "Security Shift Supervisor",
+          "description": "Shift-level security supervision and coordination",
+          "department": "MANAGEMENT",
+          "award_classification": "Security employee level 4",
+          "base_hourly_rate": 32.20,
+          "required_qualifications": ["SECURITY_LICENSE", "SUPERVISORY_SKILLS"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SENIOR_SECURITY_OFFICER", "SECURITY_MANAGER"]
+        },
+        {
+          "code": "SENIOR_SECURITY_OFFICER",
+          "name": "Senior Security Officer",
+          "description": "Experienced security officer with additional responsibilities",
+          "department": "STATIC_SECURITY",
+          "award_classification": "Security employee level 3",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["SECURITY_LICENSE", "ADVANCED_TRAINING"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SECURITY_OFFICER", "SHIFT_SUPERVISOR"]
+        },
+        {
+          "code": "SECURITY_OFFICER",
+          "name": "Security Officer",
+          "description": "General security duties and access control",
+          "department": "STATIC_SECURITY",
+          "award_classification": "Security employee level 2",
+          "base_hourly_rate": 26.80,
+          "required_qualifications": ["SECURITY_LICENSE", "BASIC_TRAINING"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_SECURITY_OFFICER", "TRAINEE_SECURITY"]
+        },
+        {
+          "code": "MOBILE_PATROL_OFFICER",
+          "name": "Mobile Patrol Officer",
+          "description": "Vehicle-based patrol and response duties",
+          "department": "MOBILE_SERVICES",
+          "award_classification": "Security employee level 2",
+          "base_hourly_rate": 26.80,
+          "required_qualifications": ["SECURITY_LICENSE", "DRIVER_LICENSE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SECURITY_OFFICER", "ALARM_RESPONSE_OFFICER"]
+        },
+        {
+          "code": "ALARM_RESPONSE_OFFICER",
+          "name": "Alarm Response Officer",
+          "description": "Emergency alarm response and investigation",
+          "department": "MOBILE_SERVICES",
+          "award_classification": "Security employee level 3",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["SECURITY_LICENSE", "RAPID_RESPONSE", "INVESTIGATION"],
+          "coverage_priority": 2,
+          "replacement_roles": ["MOBILE_PATROL_OFFICER", "SENIOR_SECURITY_OFFICER"]
+        },
+        {
+          "code": "CROWD_CONTROLLER",
+          "name": "Crowd Controller",
+          "description": "Event security and crowd management",
+          "department": "EVENT_SECURITY",
+          "award_classification": "Security employee level 2",
+          "base_hourly_rate": 26.80,
+          "required_qualifications": ["CROWD_CONTROL_LICENSE", "EVENT_TRAINING"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SECURITY_OFFICER", "EVENT_COORDINATOR"]
+        },
+        {
+          "code": "EVENT_COORDINATOR",
+          "name": "Event Security Coordinator",
+          "description": "Event security planning and coordination",
+          "department": "EVENT_SECURITY",
+          "award_classification": "Security employee level 4",
+          "base_hourly_rate": 32.20,
+          "required_qualifications": ["SECURITY_LICENSE", "EVENT_MANAGEMENT"],
+          "coverage_priority": 2,
+          "replacement_roles": ["CROWD_CONTROLLER", "SHIFT_SUPERVISOR"]
+        },
+        {
+          "code": "LOSS_PREVENTION_OFFICER",
+          "name": "Loss Prevention Officer",
+          "description": "Retail security and theft investigation",
+          "department": "LOSS_PREVENTION",
+          "award_classification": "Security employee level 3",
+          "base_hourly_rate": 29.60,
+          "required_qualifications": ["SECURITY_LICENSE", "INVESTIGATION_SKILLS"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SECURITY_OFFICER", "SURVEILLANCE_OPERATOR"]
+        },
+        {
+          "code": "SURVEILLANCE_OPERATOR",
+          "name": "CCTV Surveillance Operator",
+          "description": "Monitoring and surveillance operations",
+          "department": "LOSS_PREVENTION",
+          "award_classification": "Security employee level 2",
+          "base_hourly_rate": 26.80,
+          "required_qualifications": ["SECURITY_LICENSE", "SURVEILLANCE_TRAINING"],
+          "coverage_priority": 4,
+          "replacement_roles": ["SECURITY_OFFICER", "LOSS_PREVENTION_OFFICER"]
+        },
+        {
+          "code": "ARMED_GUARD",
+          "name": "Armed Security Guard",
+          "description": "Armed protection and cash escort duties",
+          "department": "SPECIALIZED_SECURITY",
+          "award_classification": "Security employee level 4",
+          "base_hourly_rate": 32.20,
+          "required_qualifications": ["ARMED_GUARD_LICENSE", "WEAPONS_TRAINING"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SENIOR_SECURITY_OFFICER"]
+        },
+        {
+          "code": "EXECUTIVE_PROTECTION",
+          "name": "Executive Protection Officer",
+          "description": "Personal protection and VIP security",
+          "department": "SPECIALIZED_SECURITY",
+          "award_classification": "Security employee level 5",
+          "base_hourly_rate": 35.80,
+          "required_qualifications": ["SECURITY_LICENSE", "PROTECTION_TRAINING"],
+          "coverage_priority": 1,
+          "replacement_roles": ["ARMED_GUARD", "SENIOR_SECURITY_OFFICER"]
+        },
+        {
+          "code": "TRAINEE_SECURITY",
+          "name": "Trainee Security Officer",
+          "description": "Entry-level security position with training",
+          "department": "STATIC_SECURITY",
+          "award_classification": "Security employee level 1",
+          "base_hourly_rate": 24.20,
+          "required_qualifications": ["SECURITY_LICENSE_PENDING"],
+          "coverage_priority": 5,
+          "replacement_roles": ["SECURITY_OFFICER"],
+          "supervision_required": true
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Security licenses, certifications, and specialized training",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "SECURITY_LICENSE",
+          "name": "Security Provider License",
+          "description": "Basic security service provider license",
+          "mandatory_for_roles": ["ALL_SECURITY_OFFICERS"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "PROFESSIONAL_LICENSE",
+          "critical_for_operations": true,
+          "state_specific": true
+        },
+        {
+          "code": "CROWD_CONTROL_LICENSE",
+          "name": "Crowd Control License",
+          "description": "Licensed crowd controller certification",
+          "mandatory_for_roles": ["CROWD_CONTROLLER", "EVENT_COORDINATOR"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SPECIALIZED_LICENSE",
+          "critical_for_operations": true,
+          "state_specific": true
+        },
+        {
+          "code": "ARMED_GUARD_LICENSE",
+          "name": "Armed Guard License",
+          "description": "License to carry and use firearms",
+          "mandatory_for_roles": ["ARMED_GUARD", "CASH_IN_TRANSIT"],
+          "renewal_period": "ANNUAL",
+          "skill_type": "WEAPONS_LICENSE",
+          "critical_for_operations": true,
+          "background_check_required": true
+        },
+        {
+          "code": "DRIVER_LICENSE",
+          "name": "Driver's License",
+          "description": "Valid driver's license for patrol duties",
+          "mandatory_for_roles": ["MOBILE_PATROL_OFFICER", "ALARM_RESPONSE_OFFICER"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "OPERATIONAL",
+          "critical_for_operations": true
+        },
+        {
+          "code": "FIRST_AID",
+          "name": "First Aid Certification",
+          "description": "Workplace first aid and CPR training",
+          "mandatory_for_roles": ["SHIFT_SUPERVISOR", "EVENT_COORDINATOR", "EXECUTIVE_PROTECTION"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "INVESTIGATION_SKILLS",
+          "name": "Security Investigation Training",
+          "description": "Investigation techniques and report writing",
+          "mandatory_for_roles": ["LOSS_PREVENTION_OFFICER", "ALARM_RESPONSE_OFFICER"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "SPECIALIZED"
+        },
+        {
+          "code": "SURVEILLANCE_TRAINING",
+          "name": "CCTV and Surveillance Systems",
+          "description": "CCTV operation and surveillance techniques",
+          "mandatory_for_roles": ["SURVEILLANCE_OPERATOR", "LOSS_PREVENTION_OFFICER"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "TECHNICAL"
+        },
+        {
+          "code": "DE_ESCALATION",
+          "name": "Conflict De-escalation Training",
+          "description": "Conflict resolution and de-escalation techniques",
+          "mandatory_for_roles": ["HEALTHCARE_SECURITY", "EVENT_SECURITY"],
+          "renewal_period": "ANNUAL",
+          "skill_type": "BEHAVIORAL"
+        },
+        {
+          "code": "ACCESS_CONTROL",
+          "name": "Electronic Access Control Systems",
+          "description": "Card reader, biometric, and access control systems",
+          "mandatory_for_roles": ["SENIOR_SECURITY_OFFICER", "SHIFT_SUPERVISOR"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "TECHNICAL"
+        },
+        {
+          "code": "REPORT_WRITING",
+          "name": "Security Report Writing",
+          "description": "Professional report writing and documentation",
+          "mandatory_for_roles": ["ALL_SECURITY_LEVELS_2_AND_ABOVE"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "ADMINISTRATIVE"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "corporate_office_24_7": {
+      "name": "Corporate Office 24/7 Security",
+      "description": "Round-the-clock office building security",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "06:00-18:00",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "SENIOR_SECURITY_OFFICER", "minimum": 1},
+            {"role": "SECURITY_OFFICER", "minimum": 2}
+          ]
+        },
+        "night_shift": {
+          "shift_hours": "18:00-06:00",
+          "roles_required": [
+            {"role": "SENIOR_SECURITY_OFFICER", "minimum": 1},
+            {"role": "SECURITY_OFFICER", "minimum": 2}
+          ]
+        }
+      }
+    },
+    "retail_centre_security": {
+      "name": "Shopping Centre Security",
+      "description": "Retail complex security with loss prevention",
+      "minimum_coverage": {
+        "trading_hours": {
+          "shift_hours": "08:00-21:00",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "LOSS_PREVENTION_OFFICER", "minimum": 2},
+            {"role": "SECURITY_OFFICER", "minimum": 4},
+            {"role": "SURVEILLANCE_OPERATOR", "minimum": 1}
+          ]
+        },
+        "after_hours": {
+          "shift_hours": "21:00-08:00",
+          "roles_required": [
+            {"role": "SECURITY_OFFICER", "minimum": 2},
+            {"role": "MOBILE_PATROL_OFFICER", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "event_security_team": {
+      "name": "Event Security Operations",
+      "description": "Concert, sports, and entertainment event security",
+      "minimum_coverage": {
+        "event_period": {
+          "shift_hours": "Variable",
+          "roles_required": [
+            {"role": "EVENT_COORDINATOR", "minimum": 1},
+            {"role": "SHIFT_SUPERVISOR", "minimum": 2},
+            {"role": "CROWD_CONTROLLER", "minimum": 8},
+            {"role": "SENIOR_SECURITY_OFFICER", "minimum": 2}
+          ]
+        },
+        "setup_breakdown": {
+          "shift_hours": "Variable",
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "SECURITY_OFFICER", "minimum": 4}
+          ]
+        }
+      }
+    },
+    "mobile_patrol_service": {
+      "name": "Mobile Patrol & Alarm Response",
+      "description": "Vehicle-based patrol and emergency response",
+      "minimum_coverage": {
+        "24_hour_patrol": {
+          "shift_hours": "24/7",
+          "roles_required": [
+            {"role": "ALARM_RESPONSE_OFFICER", "minimum": 2},
+            {"role": "MOBILE_PATROL_OFFICER", "minimum": 3}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 1.75,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "night_shift": {
+      "time_range": "18:00-06:00",
+      "multiplier": 1.15,
+      "applies_to": "ALL_ROLES"
+    },
+    "call_out": {
+      "minimum_payment": "3_HOURS",
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    }
+  },
+  "break_requirements": {
+    "meal_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": true,
+      "timing": "Between 4th and 6th hour"
+    },
+    "rest_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Mid-shift"
+    },
+    "additional_break_10hr": {
+      "shift_duration_minimum": "10_HOURS",
+      "break_duration": "20_MINUTES",
+      "mandatory": true,
+      "coverage_required": true,
+      "timing": "Additional break for extended shifts"
+    }
+  },
+  "client_requirements": {
+    "background_checks": {
+      "police_check": "MANDATORY_ALL_ROLES",
+      "working_with_children": "EDUCATIONAL_HEALTHCARE_VENUES",
+      "security_clearance": "GOVERNMENT_CONTRACTS"
+    },
+    "uniform_standards": {
+      "corporate": "BUSINESS_ATTIRE_WITH_IDENTIFICATION",
+      "industrial": "HIGH_VIS_SAFETY_CLOTHING",
+      "event": "BLACK_UNIFORM_TACTICAL_GEAR"
+    },
+    "client_specific_training": {
+      "site_induction": "MANDATORY_ALL_SITES",
+      "emergency_procedures": "SITE_SPECIFIC_TRAINING",
+      "access_systems": "CLIENT_SYSTEM_TRAINING"
+    }
+  },
+  "incident_management": {
+    "response_times": {
+      "emergency": "IMMEDIATE",
+      "urgent": "15_MINUTES",
+      "routine": "30_MINUTES"
+    },
+    "reporting_requirements": {
+      "incident_reports": "WITHIN_2_HOURS",
+      "daily_occurrence": "END_OF_SHIFT",
+      "client_notification": "IMMEDIATE_FOR_SERIOUS_INCIDENTS"
+    },
+    "escalation_procedures": {
+      "police_liaison": "CRIMINAL_MATTERS",
+      "client_contact": "SIGNIFICANT_INCIDENTS",
+      "management_notification": "ALL_MAJOR_INCIDENTS"
+    }
+  },
+  "patrol_scheduling": {
+    "route_optimization": {
+      "travel_time": "CALCULATED_AUTOMATICALLY",
+      "fuel_efficiency": "OPTIMIZED_ROUTING",
+      "response_coverage": "GEOGRAPHIC_ZONES"
+    },
+    "checkpoint_requirements": {
+      "minimum_visits": "CLIENT_SPECIFIED",
+      "random_timing": "SECURITY_PROTOCOLS",
+      "documentation": "ELECTRONIC_LOGGING"
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2020-02-27"
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "industry": {
+    "name": "Field Services & Trades",
+    "code": "FIELD_TRADES",
+    "description": "Construction, electrical, plumbing, HVAC, maintenance, repair services, and mobile trade operations",
+    "modern_award": "Building and Construction General On-site Award 2020",
+    "award_code": "MA000020",
+    "alternative_awards": [
+      "Electrical, Electronic and Communications Contracting Award 2020",
+      "Plumbing and Fire Sprinklers Award 2020"
+    ]
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Work sites, service areas, and operational bases",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "CONSTRUCTION_SITE",
+          "name": "Construction Site",
+          "description": "Building and construction project sites",
+          "capacity_based": false,
+          "coverage_multiplier": 1.0,
+          "special_requirements": ["WHITE_CARD", "SITE_INDUCTION"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "RESIDENTIAL_SERVICE",
+          "name": "Residential Service Area",
+          "description": "Home maintenance and repair services",
+          "capacity_based": true,
+          "coverage_multiplier": 0.8,
+          "special_requirements": ["TRADE_LICENSE", "INSURANCE"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "COMMERCIAL_PREMISES",
+          "name": "Commercial Premises",
+          "description": "Office buildings and commercial facilities",
+          "capacity_based": false,
+          "coverage_multiplier": 1.1,
+          "special_requirements": ["COMMERCIAL_EXPERIENCE", "OH&S_TRAINING"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "INDUSTRIAL_FACILITY",
+          "name": "Industrial Facility",
+          "description": "Manufacturing and industrial maintenance",
+          "capacity_based": false,
+          "coverage_multiplier": 1.3,
+          "special_requirements": ["INDUSTRIAL_LICENSE", "SAFETY_TRAINING"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "WORKSHOP_BASE",
+          "name": "Workshop/Service Base",
+          "description": "Main workshop and equipment storage",
+          "capacity_based": false,
+          "coverage_multiplier": 0.6,
+          "special_requirements": ["WORKSHOP_TRAINING"],
+          "travel_time_applicable": false
+        },
+        {
+          "code": "EMERGENCY_CALLOUT",
+          "name": "Emergency Service Area",
+          "description": "24/7 emergency response zones",
+          "capacity_based": true,
+          "coverage_multiplier": 1.5,
+          "special_requirements": ["ON_CALL_CERTIFICATION", "EMERGENCY_RESPONSE"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "HIGH_VOLTAGE",
+          "name": "High Voltage Installation",
+          "description": "Electrical high voltage work areas",
+          "capacity_based": false,
+          "coverage_multiplier": 2.0,
+          "special_requirements": ["HIGH_VOLTAGE_LICENSE", "SWITCHING_AUTHORITY"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "CONFINED_SPACE",
+          "name": "Confined Space Work",
+          "description": "Confined space entry and work",
+          "capacity_based": false,
+          "coverage_multiplier": 1.8,
+          "special_requirements": ["CONFINED_SPACE_TICKET", "RESCUE_TRAINING"],
+          "travel_time_applicable": true
+        },
+        {
+          "code": "HEIGHT_WORK",
+          "name": "Working at Heights",
+          "description": "Elevated work and roof operations",
+          "capacity_based": false,
+          "coverage_multiplier": 1.4,
+          "special_requirements": ["HEIGHT_SAFETY", "HARNESS_TRAINING"],
+          "travel_time_applicable": true
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Trade specializations and service departments",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "ELECTRICAL_SERVICES",
+          "name": "Electrical Services",
+          "description": "Electrical installation, maintenance, and repair",
+          "departments": ["DOMESTIC_ELECTRICAL", "COMMERCIAL_ELECTRICAL", "INDUSTRIAL_ELECTRICAL"],
+          "modern_award_classification": "Electrical tradesperson",
+          "mandatory_requirements": ["ELECTRICAL_LICENSE"]
+        },
+        {
+          "code": "PLUMBING_SERVICES",
+          "name": "Plumbing Services",
+          "description": "Plumbing, drainage, and water systems",
+          "departments": ["DOMESTIC_PLUMBING", "COMMERCIAL_PLUMBING", "GAS_FITTING"],
+          "modern_award_classification": "Plumbing tradesperson",
+          "mandatory_requirements": ["PLUMBING_LICENSE"]
+        },
+        {
+          "code": "HVAC_SERVICES",
+          "name": "HVAC Services",
+          "description": "Heating, ventilation, and air conditioning",
+          "departments": ["HVAC_INSTALLATION", "HVAC_MAINTENANCE", "REFRIGERATION"],
+          "modern_award_classification": "Air conditioning and refrigeration mechanic",
+          "mandatory_requirements": ["HVAC_LICENSE", "REFRIGERANT_HANDLING"]
+        },
+        {
+          "code": "CONSTRUCTION_TRADES",
+          "name": "Construction Trades",
+          "description": "Building and construction services",
+          "departments": ["CARPENTRY", "CONCRETE", "ROOFING", "PAINTING"],
+          "modern_award_classification": "Building tradesperson",
+          "mandatory_requirements": ["WHITE_CARD"]
+        },
+        {
+          "code": "MAINTENANCE_SERVICES",
+          "name": "Maintenance Services",
+          "description": "General maintenance and repair services",
+          "departments": ["FACILITY_MAINTENANCE", "EQUIPMENT_SERVICE", "PREVENTIVE_MAINTENANCE"],
+          "modern_award_classification": "Maintenance tradesperson"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific trade positions and skill levels",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "OPERATIONS_MANAGER",
+          "name": "Operations Manager",
+          "description": "Overall field operations and project management",
+          "department": "MANAGEMENT",
+          "award_classification": "Supervisor level 1",
+          "base_hourly_rate": 42.50,
+          "required_qualifications": ["MANAGEMENT_EXPERIENCE", "TRADE_BACKGROUND"],
+          "coverage_priority": 1,
+          "replacement_roles": ["PROJECT_SUPERVISOR", "SENIOR_TRADESPERSON"]
+        },
+        {
+          "code": "PROJECT_SUPERVISOR",
+          "name": "Project Supervisor",
+          "description": "On-site supervision and project coordination",
+          "department": "MANAGEMENT",
+          "award_classification": "Leading hand",
+          "base_hourly_rate": 38.20,
+          "required_qualifications": ["SUPERVISORY_EXPERIENCE", "TRADE_QUALIFICATION"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SENIOR_TRADESPERSON", "OPERATIONS_MANAGER"]
+        },
+        {
+          "code": "SENIOR_ELECTRICIAN",
+          "name": "Senior Electrician",
+          "description": "Advanced electrical work and supervision",
+          "department": "ELECTRICAL_SERVICES",
+          "award_classification": "Electrical tradesperson C10",
+          "base_hourly_rate": 41.60,
+          "required_qualifications": ["ELECTRICAL_LICENSE", "SENIOR_EXPERIENCE"],
+          "coverage_priority": 2,
+          "replacement_roles": ["ELECTRICIAN", "ELECTRICAL_APPRENTICE"]
+        },
+        {
+          "code": "ELECTRICIAN",
+          "name": "Electrician",
+          "description": "Licensed electrical tradesperson",
+          "department": "ELECTRICAL_SERVICES",
+          "award_classification": "Electrical tradesperson C9",
+          "base_hourly_rate": 39.20,
+          "required_qualifications": ["ELECTRICAL_LICENSE", "TRADE_CERTIFICATE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_ELECTRICIAN", "ELECTRICAL_APPRENTICE"]
+        },
+        {
+          "code": "ELECTRICAL_APPRENTICE",
+          "name": "Electrical Apprentice",
+          "description": "Electrical trade apprentice",
+          "department": "ELECTRICAL_SERVICES",
+          "award_classification": "Electrical apprentice",
+          "base_hourly_rate": 18.50,
+          "required_qualifications": ["APPRENTICESHIP_CONTRACT", "WHITE_CARD"],
+          "coverage_priority": 5,
+          "replacement_roles": ["ELECTRICIAN"],
+          "supervision_required": true
+        },
+        {
+          "code": "SENIOR_PLUMBER",
+          "name": "Senior Plumber",
+          "description": "Advanced plumbing work and drainage",
+          "department": "PLUMBING_SERVICES",
+          "award_classification": "Plumbing tradesperson C10",
+          "base_hourly_rate": 41.60,
+          "required_qualifications": ["PLUMBING_LICENSE", "DRAINAGE_LICENSE"],
+          "coverage_priority": 2,
+          "replacement_roles": ["PLUMBER", "PLUMBING_APPRENTICE"]
+        },
+        {
+          "code": "PLUMBER",
+          "name": "Plumber",
+          "description": "Licensed plumbing tradesperson",
+          "department": "PLUMBING_SERVICES",
+          "award_classification": "Plumbing tradesperson C9",
+          "base_hourly_rate": 39.20,
+          "required_qualifications": ["PLUMBING_LICENSE", "TRADE_CERTIFICATE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_PLUMBER", "PLUMBING_APPRENTICE"]
+        },
+        {
+          "code": "HVAC_TECHNICIAN",
+          "name": "HVAC Technician",
+          "description": "Air conditioning and refrigeration specialist",
+          "department": "HVAC_SERVICES",
+          "award_classification": "Air conditioning mechanic C10",
+          "base_hourly_rate": 41.60,
+          "required_qualifications": ["HVAC_LICENSE", "REFRIGERANT_HANDLING"],
+          "coverage_priority": 2,
+          "replacement_roles": ["HVAC_APPRENTICE", "MAINTENANCE_TECHNICIAN"]
+        },
+        {
+          "code": "CARPENTER",
+          "name": "Carpenter",
+          "description": "Structural and finishing carpentry",
+          "department": "CONSTRUCTION_TRADES",
+          "award_classification": "Carpenter C10",
+          "base_hourly_rate": 41.60,
+          "required_qualifications": ["CARPENTRY_CERTIFICATE", "WHITE_CARD"],
+          "coverage_priority": 3,
+          "replacement_roles": ["CONSTRUCTION_WORKER", "CARPENTER_APPRENTICE"]
+        },
+        {
+          "code": "MAINTENANCE_TECHNICIAN",
+          "name": "Maintenance Technician",
+          "description": "Multi-skilled maintenance and repairs",
+          "department": "MAINTENANCE_SERVICES",
+          "award_classification": "Maintenance tradesperson C9",
+          "base_hourly_rate": 39.20,
+          "required_qualifications": ["MAINTENANCE_CERTIFICATE", "MULTI_SKILL_TRAINING"],
+          "coverage_priority": 3,
+          "replacement_roles": ["GENERAL_TRADESPERSON", "MAINTENANCE_APPRENTICE"]
+        },
+        {
+          "code": "CONSTRUCTION_WORKER",
+          "name": "Construction Worker",
+          "description": "General construction and labouring",
+          "department": "CONSTRUCTION_TRADES",
+          "award_classification": "Construction worker C6",
+          "base_hourly_rate": 32.80,
+          "required_qualifications": ["WHITE_CARD", "SAFETY_TRAINING"],
+          "coverage_priority": 4,
+          "replacement_roles": ["APPRENTICE", "TRADESPERSON"]
+        },
+        {
+          "code": "EQUIPMENT_OPERATOR",
+          "name": "Equipment Operator",
+          "description": "Plant and machinery operation",
+          "department": "CONSTRUCTION_TRADES",
+          "award_classification": "Plant operator C8",
+          "base_hourly_rate": 37.40,
+          "required_qualifications": ["EQUIPMENT_LICENSE", "HIGH_RISK_WORK"],
+          "coverage_priority": 3,
+          "replacement_roles": ["CONSTRUCTION_WORKER", "SENIOR_OPERATOR"]
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Trade licenses, certifications, and safety requirements",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "WHITE_CARD",
+          "name": "Construction Induction Card",
+          "description": "General construction work induction training",
+          "mandatory_for_roles": ["ALL_CONSTRUCTION_ROLES"],
+          "renewal_period": "NONE",
+          "skill_type": "SAFETY",
+          "critical_for_operations": true
+        },
+        {
+          "code": "ELECTRICAL_LICENSE",
+          "name": "Electrical Work License",
+          "description": "Licensed electrical work authorization",
+          "mandatory_for_roles": ["ELECTRICIAN", "SENIOR_ELECTRICIAN"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "TRADE_LICENSE",
+          "critical_for_operations": true
+        },
+        {
+          "code": "PLUMBING_LICENSE",
+          "name": "Plumbing Work License",
+          "description": "Licensed plumbing work authorization",
+          "mandatory_for_roles": ["PLUMBER", "SENIOR_PLUMBER"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "TRADE_LICENSE",
+          "critical_for_operations": true
+        },
+        {
+          "code": "HVAC_LICENSE",
+          "name": "HVAC Work License",
+          "description": "Air conditioning and refrigeration license",
+          "mandatory_for_roles": ["HVAC_TECHNICIAN"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "TRADE_LICENSE",
+          "critical_for_operations": true
+        },
+        {
+          "code": "HIGH_VOLTAGE_LICENSE",
+          "name": "High Voltage Authorization",
+          "description": "High voltage electrical work authorization",
+          "mandatory_for_roles": ["HV_ELECTRICIANS"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SPECIALIZED_LICENSE",
+          "critical_for_operations": true
+        },
+        {
+          "code": "TRADE_CERTIFICATE",
+          "name": "Trade Qualification Certificate",
+          "description": "Completed trade apprenticeship (Certificate III/IV)",
+          "mandatory_for_roles": ["ALL_TRADESPERSONS"],
+          "renewal_period": "PERMANENT",
+          "skill_type": "QUALIFICATION"
+        },
+        {
+          "code": "HEIGHT_SAFETY",
+          "name": "Working at Heights Training",
+          "description": "Working at heights and fall protection",
+          "mandatory_for_roles": ["ROOFERS", "TOWER_TECHNICIANS", "SCAFFOLDERS"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "CONFINED_SPACE_TICKET",
+          "name": "Confined Space Entry",
+          "description": "Confined space entry and rescue procedures",
+          "mandatory_for_roles": ["CONFINED_SPACE_WORKERS"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "FIRST_AID",
+          "name": "Workplace First Aid",
+          "description": "First aid and emergency response",
+          "mandatory_for_roles": ["PROJECT_SUPERVISOR", "SENIOR_TRADESPERSON"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "EQUIPMENT_LICENSE",
+          "name": "Plant Equipment License",
+          "description": "Heavy machinery operation license",
+          "mandatory_for_roles": ["EQUIPMENT_OPERATOR"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "EQUIPMENT"
+        },
+        {
+          "code": "DRIVER_LICENSE",
+          "name": "Driver's License",
+          "description": "Valid driver's license (often commercial)",
+          "mandatory_for_roles": ["ALL_FIELD_WORKERS"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "OPERATIONAL",
+          "critical_for_operations": true
+        },
+        {
+          "code": "REFRIGERANT_HANDLING",
+          "name": "Refrigerant Handling License",
+          "description": "Ozone depleting substances and synthetic greenhouse gases",
+          "mandatory_for_roles": ["HVAC_TECHNICIAN"],
+          "renewal_period": "5_YEARS",
+          "skill_type": "ENVIRONMENTAL"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "electrical_contracting": {
+      "name": "Electrical Contracting Service",
+      "description": "Electrical installation and maintenance operations",
+      "minimum_coverage": {
+        "standard_hours": {
+          "shift_hours": "07:00-15:30",
+          "roles_required": [
+            {"role": "PROJECT_SUPERVISOR", "minimum": 1},
+            {"role": "SENIOR_ELECTRICIAN", "minimum": 2},
+            {"role": "ELECTRICIAN", "minimum": 4},
+            {"role": "ELECTRICAL_APPRENTICE", "minimum": 2}
+          ]
+        },
+        "emergency_coverage": {
+          "shift_hours": "24/7_ON_CALL",
+          "roles_required": [
+            {"role": "SENIOR_ELECTRICIAN", "minimum": 1, "on_call": true}
+          ]
+        }
+      }
+    },
+    "construction_project": {
+      "name": "Construction Project Team",
+      "description": "Building and construction site operations",
+      "minimum_coverage": {
+        "day_shift": {
+          "shift_hours": "06:00-14:30",
+          "roles_required": [
+            {"role": "PROJECT_SUPERVISOR", "minimum": 1},
+            {"role": "CARPENTER", "minimum": 3},
+            {"role": "CONSTRUCTION_WORKER", "minimum": 6},
+            {"role": "EQUIPMENT_OPERATOR", "minimum": 1},
+            {"role": "APPRENTICE", "minimum": 2}
+          ]
+        },
+        "overtime_shift": {
+          "shift_hours": "14:30-18:30",
+          "roles_required": [
+            {"role": "SENIOR_TRADESPERSON", "minimum": 1},
+            {"role": "TRADESPERSON", "minimum": 2}
+          ]
+        }
+      }
+    },
+    "maintenance_services": {
+      "name": "Facility Maintenance Team",
+      "description": "Commercial and industrial maintenance",
+      "minimum_coverage": {
+        "standard_coverage": {
+          "shift_hours": "07:00-15:30",
+          "roles_required": [
+            {"role": "OPERATIONS_MANAGER", "minimum": 1},
+            {"role": "MAINTENANCE_TECHNICIAN", "minimum": 3},
+            {"role": "ELECTRICIAN", "minimum": 1},
+            {"role": "PLUMBER", "minimum": 1},
+            {"role": "HVAC_TECHNICIAN", "minimum": 1}
+          ]
+        },
+        "emergency_response": {
+          "shift_hours": "24/7_ON_CALL",
+          "roles_required": [
+            {"role": "MAINTENANCE_TECHNICIAN", "minimum": 1, "on_call": true}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 2.0,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "overtime_weekday": {
+      "after_hours": 8,
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "overtime_weekend": {
+      "multiplier": 2.0,
+      "applies_to": "ALL_ROLES"
+    },
+    "call_out": {
+      "minimum_payment": "4_HOURS",
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "travel_time": {
+      "multiplier": 1.0,
+      "applies_to": "ALL_ROLES",
+      "conditions": "Beyond normal workplace"
+    }
+  },
+  "break_requirements": {
+    "meal_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Between 12:00-14:00"
+    },
+    "rest_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false,
+      "timing": "Mid-morning and mid-afternoon"
+    },
+    "weather_break": {
+      "conditions": "Extreme weather conditions",
+      "break_duration": "Variable",
+      "mandatory": true,
+      "coverage_required": false
+    }
+  },
+  "travel_allowances": {
+    "daily_travel": {
+      "calculation_method": "ACTUAL_KM",
+      "rate_per_km": 0.72,
+      "minimum_distance": "10_KM"
+    },
+    "accommodation": {
+      "distant_work": "100_KM_FROM_HOME",
+      "allowance_type": "ACTUAL_COST",
+      "maximum_per_night": 200.00
+    },
+    "meal_allowances": {
+      "breakfast": 15.60,
+      "lunch": 18.90,
+      "dinner": 31.85,
+      "conditions": "Away from home base overnight"
+    }
+  },
+  "on_call_requirements": {
+    "emergency_services": {
+      "roles": ["SENIOR_ELECTRICIAN", "SENIOR_PLUMBER", "HVAC_TECHNICIAN"],
+      "response_time": "60_MINUTES",
+      "coverage": "24/7",
+      "rotation_period": "1_WEEK",
+      "standby_rate": "25_PERCENT_OF_HOURLY"
+    },
+    "project_supervision": {
+      "roles": ["PROJECT_SUPERVISOR", "OPERATIONS_MANAGER"],
+      "response_time": "2_HOURS",
+      "coverage": "After hours and weekends",
+      "rotation_period": "2_WEEKS"
+    }
+  },
+  "project_scheduling": {
+    "resource_allocation": {
+      "lead_time": "48_HOURS",
+      "skill_matching": "AUTOMATIC",
+      "travel_optimization": "ENABLED"
+    },
+    "job_scheduling": {
+      "time_estimation": "HISTORICAL_DATA",
+      "buffer_time": "15_PERCENT",
+      "weather_contingency": "ENABLED"
+    },
+    "equipment_tracking": {
+      "vehicle_assignment": "AUTOMATIC",
+      "tool_allocation": "CHECKLIST_BASED",
+      "equipment_maintenance": "SCHEDULED"
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2020-02-27"
+  }
+}

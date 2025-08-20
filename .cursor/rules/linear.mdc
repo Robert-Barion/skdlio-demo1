@@ -1,0 +1,290 @@
+# Linear Automation Rules for SKDL.io Development
+
+## Overview
+These rules ensure Linear issues are automatically updated as work is picked up and completed during development. Follow these patterns to maintain accurate project tracking.
+
+## Linear Structure Hierarchy
+
+### Correct Usage of Initiatives, Projects, and Issues
+
+**Initiatives** = Strategic objectives (high-level goals)
+- Represent company-wide objectives or major product goals
+- Span multiple projects and longer timelines
+- Examples: "Rostering & Scheduling Platform", "Employee Self-Service Platform", "Multi-Tenant Onboarding Platform"
+
+**Projects** = Deliverables under initiatives (specific features)
+- Represent specific deliverables or major features
+- Contain multiple issues/tasks
+- Examples: "Drag-and-Drop Roster Builder", "AI-Powered Auto-Scheduling", "Payroll System Integration"
+
+**Issues** = Individual tasks under projects (implementation details)
+- Represent specific implementation tasks, bugs, or features
+- Should be actionable and completable by one person
+- Examples: "Implement drag-and-drop functionality", "Add conflict detection", "Create API endpoint"
+
+### Structure Guidelines
+
+**DO:**
+- ✅ Create initiatives for strategic objectives that span multiple projects
+- ✅ Create projects for specific deliverables under initiatives
+- ✅ Create issues for individual implementation tasks under projects
+- ✅ Link projects to their parent initiatives
+- ✅ Link issues to their parent projects
+
+**DON'T:**
+- ❌ Create initiatives for individual features (these should be projects)
+- ❌ Create initiatives for specific implementation tasks (these should be issues)
+- ❌ Create projects without linking to a parent initiative
+- ❌ Create issues without linking to a parent project
+
+### Examples of Correct Structure
+
+**Initiative:** "Rostering & Scheduling Platform"
+- **Project:** "Drag-and-Drop Roster Builder"
+  - **Issue:** "Implement calendar view with drag-and-drop"
+  - **Issue:** "Add list view alternative"
+  - **Issue:** "Create undo/redo functionality"
+- **Project:** "AI-Powered Auto-Scheduling"
+  - **Issue:** "Build predictive shift assignment algorithm"
+  - **Issue:** "Integrate demand forecasting"
+  - **Issue:** "Implement cost optimization calculations"
+
+**Initiative:** "Multi-Tenant Onboarding Platform"
+- **Project:** "Auth & Vanity URL with Database Isolation"
+  - **Issue:** "Implement database-per-tenant architecture"
+  - **Issue:** "Create vanity URL reservation system"
+  - **Issue:** "Add email verification workflow"
+- **Project:** "Stripe Payment Integration"
+  - **Issue:** "Integrate Stripe Checkout"
+  - **Issue:** "Implement webhook handling"
+  - **Issue:** "Create subscription management"
+
+### Current SKDL.io Strategic Initiatives
+1. **Rostering & Scheduling Platform** - Core rostering functionality with AI optimization
+2. **Employee Self-Service Platform** - Mobile and web applications for employees
+3. **Compliance & Award Management** - Australian Award compliance and qualification tracking
+4. **Integration Ecosystem** - Third-party system integrations (payroll, POS, ERP, SSO)
+5. **Analytics & Reporting Platform** - Labor costs, compliance, and operational insights
+6. **Enterprise Management Platform** - Admin tools, permissions, and multi-tenant support
+7. **Multi-Tenant Onboarding Platform** - Tenant provisioning and onboarding experience
+
+## Branch Naming Convention
+**Always** include Linear issue ID in branch names:
+```
+{issue-type}/{linear-id}-{description}
+```
+
+**Examples:**
+- `feature/LINEAR-123-user-authentication`
+- `bugfix/LINEAR-456-fix-login-validation`
+- `hotfix/LINEAR-789-critical-security-patch`
+
+**Validation:**
+- Must contain Linear issue ID (format: LINEAR-XXX)
+- Must be descriptive and kebab-case
+- Must match existing Linear issue
+
+## Commit Message Standards
+**Format:**
+```
+{type}({linear-id}): {description}
+
+{body}
+
+Closes LINEAR-123
+```
+
+**Types:**
+- `feat`: New features
+- `fix`: Bug fixes
+- `docs`: Documentation changes
+- `style`: Code style changes
+- `refactor`: Code refactoring
+- `test`: Test additions/changes
+- `chore`: Maintenance tasks
+
+**Examples:**
+```
+feat(LINEAR-123): implement user authentication system
+
+- Add JWT token generation
+- Implement login/logout endpoints
+- Add password hashing with bcrypt
+
+Closes LINEAR-123
+```
+
+## Pull Request Standards
+
+### PR Title Format
+```
+{type}({linear-id}): {description}
+```
+
+### PR Description Template
+```markdown
+## Description
+Brief description of changes
+
+## Linear Issue
+Closes LINEAR-123
+
+## Changes Made
+- [ ] Change 1
+- [ ] Change 2
+- [ ] Change 3
+
+## Testing
+- [ ] Unit tests pass
+- [ ] Integration tests pass
+- [ ] Manual testing completed
+
+## Screenshots (if applicable)
+[Add screenshots here]
+```
+
+## Workflow Automation Triggers
+
+### When Starting Work
+**Actions to take:**
+1. Create branch with Linear ID: `git checkout -b feature/LINEAR-123-description`
+2. Update Linear issue state to "In Progress" manually
+3. Add comment: "🚀 Work started on this issue"
+
+### When Completing Work
+**Actions to take:**
+1. Create PR with proper title format
+2. Update Linear issue state to "In Review" when PR is created
+3. Update Linear issue state to "Done" when PR is merged
+4. Add comment: "✅ Work completed and merged"
+
+## Linear Issue Management
+
+### Issue State Updates
+- **Todo** → **In Progress**: When starting work
+- **In Progress** → **In Review**: When creating PR
+- **In Review** → **Done**: When PR is merged
+
+### Required Comments
+- Start work: "🚀 Work started on this issue"
+- Create PR: "📝 Pull request created for review"
+- Merge PR: "✅ Work completed and merged"
+- Blocked: "⚠️ Work blocked - [reason]"
+
+### Issue Assignment
+- Assign issue to yourself when starting work
+- Unassign when work is complete
+
+## Development Commands
+
+### Quick Linear Updates
+```bash
+# Start work on issue (update state + comment)
+# Manual: Update Linear issue LINEAR-123 to "In Progress" and add comment
+
+# Complete work on issue (update state + comment)
+# Manual: Update Linear issue LINEAR-123 to "Done" and add comment
+
+# Add progress comment
+# Manual: Add comment to Linear issue LINEAR-123
+```
+
+## Best Practices
+
+### Always Include Linear IDs
+- Every feature, bugfix, or task must have a Linear issue
+- Include Linear ID in branch names, commit messages, and PR titles
+- Use consistent formatting (LINEAR-XXX)
+
+### Update Issues Promptly
+- Update issue state when starting work
+- Add comments for significant progress
+- Mark as complete when work is done
+
+### Use Descriptive Messages
+- Write clear commit messages
+- Include context in PR descriptions
+- Add screenshots for UI changes
+
+### Regular Cleanup
+- Archive completed issues
+- Update issue priorities as needed
+- Review and close stale issues
+
+### Structure Validation
+- Ensure initiatives represent strategic objectives
+- Verify projects are specific deliverables under initiatives
+- Confirm issues are actionable tasks under projects
+- Check that all items are properly linked in hierarchy
+
+## Error Prevention
+
+### Common Mistakes to Avoid
+1. **Missing Linear ID**: Always include LINEAR-XXX in branch/commit/PR
+2. **Inconsistent formatting**: Use exact LINEAR-XXX format
+3. **Forgotten state updates**: Update issue state at each workflow stage
+4. **Missing comments**: Add context comments for team transparency
+5. **Incorrect structure**: Don't create initiatives for individual features
+6. **Missing hierarchy links**: Always link projects to initiatives and issues to projects
+
+### Validation Checklist
+Before committing/creating PR:
+- [ ] Branch name includes Linear ID
+- [ ] Commit message includes Linear ID
+- [ ] PR title includes Linear ID
+- [ ] Linear issue state is updated
+- [ ] Linear issue has appropriate comment
+- [ ] Issue is properly linked to parent project
+- [ ] Project is properly linked to parent initiative
+
+## Integration with Existing Workflow
+
+### Current Project Context
+- Backend: Express.js API with Prisma ORM
+- Frontend: SvelteKit application
+- Testing: Jest and Playwright
+- CI/CD: GitHub Actions
+
+### Team Communication
+- Use Linear comments for progress updates
+- Tag team members in comments when needed
+- Update issue descriptions with implementation details
+- Link related issues when dependencies exist
+
+## Troubleshooting
+
+### Common Issues
+1. **Linear issue not found**: Verify issue ID exists and is accessible
+2. **State update failed**: Check workflow state names and permissions
+3. **Branch naming conflicts**: Ensure unique, descriptive branch names
+4. **Missing automation**: Manual updates required if automation fails
+5. **Structure confusion**: Refer to hierarchy guidelines above
+
+### Debug Steps
+1. Verify Linear issue exists: Check Linear dashboard
+2. Confirm issue ID format: LINEAR-XXX
+3. Check workflow states: Ensure state names match
+4. Validate permissions: Confirm access to update issues
+5. Review hierarchy: Ensure proper initiative → project → issue structure
+
+## Team Guidelines
+
+### Code Review Process
+- Reviewers should check Linear issue references
+- Ensure issue state matches PR status
+- Verify commit messages follow conventions
+- Confirm PR description includes Linear issue
+- Validate that issues are properly structured in hierarchy
+
+### Release Process
+- Update Linear issues for release notes
+- Tag issues with release version
+- Archive completed issues after release
+- Update roadmap based on completed work
+- Review initiative progress and update strategic objectives
+
+This ensures Linear issues stay synchronized with actual development progress, providing accurate project tracking and team transparency.
+description:
+globs:
+alwaysApply: false
+---

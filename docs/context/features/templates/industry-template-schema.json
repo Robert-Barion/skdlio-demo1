@@ -1,0 +1,815 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Industry Cost Centre Template Schema",
+  "description": "Schema definition for industry-specific cost centre templates in workforce management systems",
+  "type": "object",
+  "required": ["industry", "cost_centre_types", "penalty_rates", "break_requirements", "metadata"],
+  "properties": {
+    "industry": {
+      "type": "object",
+      "description": "Core industry identification and award information",
+      "required": ["name", "code", "description", "modern_award", "award_code"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable industry name",
+          "examples": ["Hospitality & Food Service", "Retail", "Healthcare"]
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$",
+          "description": "Standardized industry code identifier",
+          "examples": ["HOSP_FOOD", "RETAIL", "HEALTHCARE"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of industry scope and coverage"
+        },
+        "modern_award": {
+          "type": "string",
+          "description": "Primary Australian Modern Award governing this industry",
+          "examples": ["Restaurant Industry Award 2020", "General Retail Industry Award 2020"]
+        },
+        "award_code": {
+          "type": "string",
+          "pattern": "^MA[0-9]{6}$",
+          "description": "Official Modern Award code from Fair Work Commission",
+          "examples": ["MA000119", "MA000004"]
+        },
+        "alternative_awards": {
+          "type": "array",
+          "description": "Alternative awards that may apply to some roles",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cost_centre_types": {
+      "type": "object",
+      "description": "Hierarchical cost centre structure definitions",
+      "required": ["location", "department", "role"],
+      "properties": {
+        "location": {
+          "$ref": "#/definitions/cost_centre_definition"
+        },
+        "department": {
+          "$ref": "#/definitions/cost_centre_definition"
+        },
+        "role": {
+          "$ref": "#/definitions/cost_centre_definition"
+        },
+        "skill_requirements": {
+          "$ref": "#/definitions/cost_centre_definition"
+        }
+      }
+    },
+    "coverage_templates": {
+      "type": "object",
+      "description": "Pre-built coverage templates for common scenarios",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "$ref": "#/definitions/coverage_template"
+        }
+      }
+    },
+    "penalty_rates": {
+      "type": "object",
+      "description": "Industry-specific penalty rate structures",
+      "required": ["saturday", "sunday", "public_holiday"],
+      "properties": {
+        "saturday": {
+          "$ref": "#/definitions/penalty_rate"
+        },
+        "sunday": {
+          "$ref": "#/definitions/penalty_rate"
+        },
+        "public_holiday": {
+          "$ref": "#/definitions/penalty_rate"
+        },
+        "evening_shift": {
+          "$ref": "#/definitions/time_based_penalty"
+        },
+        "night_shift": {
+          "$ref": "#/definitions/time_based_penalty"
+        },
+        "overtime_weekday": {
+          "$ref": "#/definitions/overtime_penalty"
+        },
+        "overtime_weekend": {
+          "$ref": "#/definitions/penalty_rate"
+        },
+        "call_out": {
+          "$ref": "#/definitions/call_out_penalty"
+        },
+        "travel_time": {
+          "$ref": "#/definitions/travel_penalty"
+        }
+      }
+    },
+    "break_requirements": {
+      "type": "object",
+      "description": "Mandatory break requirements per Modern Award",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "$ref": "#/definitions/break_requirement"
+        }
+      }
+    },
+    "shift_patterns": {
+      "type": "object",
+      "description": "Industry-specific shift patterns and rotations",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "$ref": "#/definitions/shift_pattern"
+        }
+      }
+    },
+    "travel_allowances": {
+      "type": "object",
+      "description": "Travel-related allowances and expenses",
+      "properties": {
+        "daily_travel": {
+          "$ref": "#/definitions/travel_allowance"
+        },
+        "accommodation": {
+          "$ref": "#/definitions/accommodation_allowance"
+        },
+        "meal_allowances": {
+          "$ref": "#/definitions/meal_allowance"
+        }
+      }
+    },
+    "on_call_requirements": {
+      "type": "object",
+      "description": "On-call coverage requirements by role type",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "$ref": "#/definitions/on_call_requirement"
+        }
+      }
+    },
+    "seasonal_adjustments": {
+      "type": "object",
+      "description": "Seasonal staffing adjustments and multipliers",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "$ref": "#/definitions/seasonal_adjustment"
+        }
+      }
+    },
+    "client_requirements": {
+      "type": "object",
+      "description": "Client-specific requirements and standards",
+      "properties": {
+        "background_checks": {
+          "$ref": "#/definitions/background_check_requirements"
+        },
+        "uniform_standards": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z_]+$": {
+              "type": "string"
+            }
+          }
+        },
+        "client_specific_training": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z_]+$": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Template versioning and compliance information",
+      "required": ["template_version", "created_date", "compliance_review_date", "award_effective_date"],
+      "properties": {
+        "template_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "description": "Semantic version of the template"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Template creation date"
+        },
+        "compliance_review_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Last compliance review date"
+        },
+        "next_review_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Next scheduled compliance review"
+        },
+        "award_effective_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date when the Modern Award came into effect"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "cost_centre_definition": {
+      "type": "object",
+      "required": ["name", "description", "hierarchy_level", "required", "options"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name for this cost centre type"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the cost centre type"
+        },
+        "hierarchy_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Hierarchical level (1 = highest, 10 = lowest)"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether this cost centre type is mandatory"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/cost_centre_option"
+          }
+        }
+      }
+    },
+    "cost_centre_option": {
+      "type": "object",
+      "required": ["code", "name", "description"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$",
+          "description": "Unique identifier code"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description"
+        },
+        "department": {
+          "type": "string",
+          "description": "Associated department (for roles)"
+        },
+        "award_classification": {
+          "type": "string",
+          "description": "Modern Award classification"
+        },
+        "base_hourly_rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Base hourly rate in AUD"
+        },
+        "capacity_based": {
+          "type": "boolean",
+          "description": "Whether staffing scales with capacity/volume"
+        },
+        "coverage_multiplier": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Coverage multiplier for staffing calculations"
+        },
+        "coverage_priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Priority for coverage (1 = highest priority)"
+        },
+        "required_qualifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of required qualification codes"
+        },
+        "replacement_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Alternative roles that can provide coverage"
+        },
+        "special_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Special requirements or certifications"
+        },
+        "customer_facing": {
+          "type": "boolean",
+          "description": "Whether the role involves direct customer interaction"
+        },
+        "patient_ratio_required": {
+          "type": "boolean",
+          "description": "Whether patient/client ratios apply"
+        },
+        "travel_time_applicable": {
+          "type": "boolean",
+          "description": "Whether travel time is applicable"
+        },
+        "weather_dependent": {
+          "type": "boolean",
+          "description": "Whether location is affected by weather"
+        },
+        "event_dependent": {
+          "type": "boolean",
+          "description": "Whether location usage depends on events"
+        },
+        "supervision_required": {
+          "type": "boolean",
+          "description": "Whether role requires supervision"
+        },
+        "industry_specific": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Specific industry segments this applies to"
+        },
+        "mandatory_for_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roles that must have this qualification"
+        },
+        "renewal_period": {
+          "type": "string",
+          "enum": ["NONE", "ANNUAL", "2_YEARS", "3_YEARS", "5_YEARS", "PERMANENT"],
+          "description": "How often qualification must be renewed"
+        },
+        "skill_type": {
+          "type": "string",
+          "enum": ["CORE", "TECHNICAL", "SAFETY", "OPERATIONAL", "QUALIFICATION", "SPECIALIZATION", "CREATIVE", "ADMINISTRATIVE", "BEHAVIORAL", "EQUIPMENT", "TRADE_LICENSE", "PROFESSIONAL_LICENSE", "SPECIALIZED_LICENSE", "WEAPONS_LICENSE", "ENVIRONMENTAL"],
+          "description": "Category of skill or qualification"
+        },
+        "regulatory_body": {
+          "type": "string",
+          "description": "Regulatory body responsible for certification"
+        },
+        "critical_for_operations": {
+          "type": "boolean",
+          "description": "Whether this qualification is critical for operations"
+        },
+        "state_specific": {
+          "type": "boolean",
+          "description": "Whether requirements vary by Australian state"
+        },
+        "background_check_required": {
+          "type": "boolean",
+          "description": "Whether background check is required"
+        }
+      }
+    },
+    "coverage_template": {
+      "type": "object",
+      "required": ["name", "description", "minimum_coverage"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Template display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Template description and use case"
+        },
+        "minimum_coverage": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z_]+$": {
+              "$ref": "#/definitions/shift_coverage"
+            }
+          }
+        }
+      }
+    },
+    "shift_coverage": {
+      "type": "object",
+      "properties": {
+        "shift_hours": {
+          "type": "string",
+          "description": "Shift timing or pattern",
+          "examples": ["07:00-15:30", "24/7", "Variable"]
+        },
+        "roles_required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/role_requirement"
+          }
+        }
+      }
+    },
+    "role_requirement": {
+      "type": "object",
+      "required": ["role", "minimum"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Role code identifier"
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum number of staff required"
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum number of staff recommended"
+        },
+        "patient_ratio": {
+          "type": "string",
+          "pattern": "^1:[0-9]+$",
+          "description": "Staff to patient/client ratio"
+        },
+        "resident_ratio": {
+          "type": "string",
+          "pattern": "^1:[0-9]+$",
+          "description": "Staff to resident ratio (aged care)"
+        },
+        "on_call": {
+          "type": "boolean",
+          "description": "Whether this is an on-call position"
+        }
+      }
+    },
+    "penalty_rate": {
+      "type": "object",
+      "required": ["multiplier", "applies_to"],
+      "properties": {
+        "multiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "description": "Rate multiplier (e.g., 1.5 = 150% of base rate)"
+        },
+        "applies_to": {
+          "type": "string",
+          "enum": ["ALL_ROLES", "NON_MANAGEMENT", "NURSING_STAFF", "ALL_CLINICAL_STAFF", "PERMANENT_NIGHT_STAFF"],
+          "description": "Which role categories this penalty applies to"
+        }
+      }
+    },
+    "time_based_penalty": {
+      "allOf": [
+        {"$ref": "#/definitions/penalty_rate"},
+        {
+          "properties": {
+            "time_range": {
+              "type": "string",
+              "pattern": "^[0-9]{2}:[0-9]{2}-[0-9]{2}:[0-9]{2}$",
+              "description": "Time range when penalty applies (HH:MM-HH:MM)"
+            }
+          },
+          "required": ["time_range"]
+        }
+      ]
+    },
+    "overtime_penalty": {
+      "allOf": [
+        {"$ref": "#/definitions/penalty_rate"},
+        {
+          "properties": {
+            "after_hours": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Hours after which overtime penalty applies"
+            }
+          },
+          "required": ["after_hours"]
+        }
+      ]
+    },
+    "call_out_penalty": {
+      "allOf": [
+        {"$ref": "#/definitions/penalty_rate"},
+        {
+          "properties": {
+            "minimum_payment": {
+              "type": "string",
+              "description": "Minimum payment period for call-outs"
+            }
+          },
+          "required": ["minimum_payment"]
+        }
+      ]
+    },
+    "travel_penalty": {
+      "allOf": [
+        {"$ref": "#/definitions/penalty_rate"},
+        {
+          "properties": {
+            "conditions": {
+              "type": "string",
+              "description": "Conditions when travel penalty applies"
+            }
+          }
+        }
+      ]
+    },
+    "break_requirement": {
+      "type": "object",
+      "required": ["shift_duration_minimum", "break_duration", "mandatory"],
+      "properties": {
+        "shift_duration_minimum": {
+          "type": "string",
+          "description": "Minimum shift duration to trigger this break"
+        },
+        "break_duration": {
+          "type": "string",
+          "description": "Duration of the break"
+        },
+        "mandatory": {
+          "type": "boolean",
+          "description": "Whether this break is legally required"
+        },
+        "coverage_required": {
+          "type": "boolean",
+          "description": "Whether replacement coverage is required during break"
+        },
+        "timing": {
+          "type": "string",
+          "description": "When during the shift this break should occur"
+        },
+        "conditions": {
+          "type": "string",
+          "description": "Special conditions for this break requirement"
+        }
+      }
+    },
+    "shift_pattern": {
+      "type": "object",
+      "required": ["name", "pattern", "shift_length"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Shift pattern display name"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Shift rotation pattern description"
+        },
+        "shift_length": {
+          "type": "string",
+          "description": "Standard shift duration"
+        },
+        "rotation_cycle": {
+          "type": "string",
+          "description": "Full rotation cycle duration"
+        },
+        "day_start": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "description": "Day shift start time"
+        },
+        "afternoon_start": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "description": "Afternoon shift start time"
+        },
+        "night_start": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "description": "Night shift start time"
+        }
+      }
+    },
+    "travel_allowance": {
+      "type": "object",
+      "properties": {
+        "calculation_method": {
+          "type": "string",
+          "enum": ["ACTUAL_KM", "FIXED_RATE", "ZONES"],
+          "description": "Method for calculating travel allowance"
+        },
+        "rate_per_km": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate per kilometer in AUD"
+        },
+        "minimum_distance": {
+          "type": "string",
+          "description": "Minimum distance to qualify for allowance"
+        }
+      }
+    },
+    "accommodation_allowance": {
+      "type": "object",
+      "properties": {
+        "distant_work": {
+          "type": "string",
+          "description": "Distance threshold for accommodation allowance"
+        },
+        "allowance_type": {
+          "type": "string",
+          "enum": ["ACTUAL_COST", "FIXED_RATE"],
+          "description": "Type of accommodation allowance"
+        },
+        "maximum_per_night": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Maximum allowance per night in AUD"
+        }
+      }
+    },
+    "meal_allowance": {
+      "type": "object",
+      "properties": {
+        "breakfast": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Breakfast allowance in AUD"
+        },
+        "lunch": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Lunch allowance in AUD"
+        },
+        "dinner": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Dinner allowance in AUD"
+        },
+        "conditions": {
+          "type": "string",
+          "description": "Conditions for meal allowance eligibility"
+        }
+      }
+    },
+    "on_call_requirement": {
+      "type": "object",
+      "required": ["roles", "response_time", "coverage"],
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roles eligible for on-call duties"
+        },
+        "response_time": {
+          "type": "string",
+          "description": "Maximum response time required"
+        },
+        "coverage": {
+          "type": "string",
+          "description": "Coverage period (24/7, weekends, after hours)"
+        },
+        "minimum_staff": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum number of staff on call"
+        },
+        "rotation_period": {
+          "type": "string",
+          "description": "On-call rotation frequency"
+        },
+        "standby_rate": {
+          "type": "string",
+          "description": "Standby payment rate"
+        }
+      }
+    },
+    "seasonal_adjustment": {
+      "type": "object",
+      "required": ["period", "coverage_multiplier"],
+      "properties": {
+        "period": {
+          "type": "string",
+          "description": "Date range for seasonal adjustment"
+        },
+        "coverage_multiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "description": "Coverage multiplier during this period"
+        },
+        "extended_hours": {
+          "type": "boolean",
+          "description": "Whether extended hours apply"
+        },
+        "additional_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Additional roles needed during this period"
+        },
+        "mandatory_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roles that are mandatory during this period"
+        },
+        "department_specific": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Departments where adjustment applies"
+        }
+      }
+    },
+    "background_check_requirements": {
+      "type": "object",
+      "properties": {
+        "police_check": {
+          "type": "string",
+          "enum": ["MANDATORY_ALL_ROLES", "SENIOR_ROLES_ONLY", "CLIENT_SPECIFIC", "NOT_REQUIRED"],
+          "description": "Police check requirement level"
+        },
+        "working_with_children": {
+          "type": "string",
+          "description": "Working with children check requirements"
+        },
+        "security_clearance": {
+          "type": "string",
+          "description": "Security clearance requirements"
+        }
+      }
+    }
+  },
+  "validation_rules": {
+    "hierarchy_levels": {
+      "description": "Cost centre types must have unique hierarchy levels",
+      "rule": "Each cost_centre_type must have a unique hierarchy_level value"
+    },
+    "role_dependencies": {
+      "description": "Replacement roles must exist within the same template",
+      "rule": "All replacement_roles codes must reference valid role codes within the template"
+    },
+    "qualification_references": {
+      "description": "Required qualifications must be defined in skill_requirements",
+      "rule": "All required_qualifications codes must exist in skill_requirements options"
+    },
+    "award_compliance": {
+      "description": "Base rates must comply with Modern Award minimums",
+      "rule": "base_hourly_rate must meet or exceed current Modern Award rates"
+    },
+    "coverage_consistency": {
+      "description": "Coverage templates must reference valid roles",
+      "rule": "All role references in coverage_templates must exist in role options"
+    }
+  },
+  "usage_guidelines": {
+    "template_creation": {
+      "description": "Guidelines for creating new industry templates",
+      "steps": [
+        "Research relevant Modern Award and classifications",
+        "Identify industry-specific locations and departments", 
+        "Define role hierarchy with replacement logic",
+        "Specify required qualifications and renewals",
+        "Create coverage templates for common scenarios",
+        "Validate penalty rates against current awards",
+        "Test template with industry SMEs"
+      ]
+    },
+    "template_maintenance": {
+      "description": "Guidelines for maintaining existing templates",
+      "procedures": [
+        "Monitor Modern Award changes quarterly",
+        "Update base rates annually or when awards change",
+        "Review compliance requirements with legal updates",
+        "Validate qualification renewal periods",
+        "Update coverage templates based on customer feedback"
+      ]
+    },
+    "implementation_notes": {
+      "database_considerations": [
+        "Use cost centre hierarchy for efficient querying",
+        "Index on industry code and hierarchy levels",
+        "Cache frequently accessed coverage calculations",
+        "Implement audit logging for template changes"
+      ],
+      "api_design": [
+        "Provide template validation endpoints",
+        "Support partial template application",
+        "Enable custom modifications to base templates",
+        "Include template versioning in API responses"
+      ],
+      "user_experience": [
+        "Progressive disclosure of template complexity",
+        "Visual hierarchy representation",
+        "Quick setup wizards using templates",
+        "Customization options for advanced users"
+      ]
+    }
+  }
+}

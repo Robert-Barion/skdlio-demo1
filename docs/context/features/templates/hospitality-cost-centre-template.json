@@ -1,0 +1,428 @@
+{
+  "industry": {
+    "name": "Hospitality & Food Service",
+    "code": "HOSP_FOOD",
+    "description": "Restaurants, cafés, bars, hotels, catering, and food service operations",
+    "modern_award": "Restaurant Industry Award 2020",
+    "award_code": "MA000119"
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Physical locations and service areas",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "MAIN_DINING",
+          "name": "Main Dining Room",
+          "description": "Primary customer dining area",
+          "capacity_based": true,
+          "coverage_multiplier": 1.0
+        },
+        {
+          "code": "PRIVATE_DINING",
+          "name": "Private Dining Room",
+          "description": "Separate dining areas for private events",
+          "capacity_based": true,
+          "coverage_multiplier": 0.8
+        },
+        {
+          "code": "BAR_AREA",
+          "name": "Bar Area",
+          "description": "Bar service and lounge area",
+          "capacity_based": true,
+          "coverage_multiplier": 0.6,
+          "special_requirements": ["RSA_LICENSE"]
+        },
+        {
+          "code": "KITCHEN",
+          "name": "Kitchen",
+          "description": "Food preparation and cooking area",
+          "capacity_based": false,
+          "coverage_multiplier": 1.2,
+          "special_requirements": ["FOOD_SAFETY"]
+        },
+        {
+          "code": "PREP_KITCHEN",
+          "name": "Prep Kitchen",
+          "description": "Food preparation area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.8,
+          "special_requirements": ["FOOD_SAFETY"]
+        },
+        {
+          "code": "OUTDOOR_DINING",
+          "name": "Outdoor Dining",
+          "description": "Alfresco or outdoor seating area",
+          "capacity_based": true,
+          "coverage_multiplier": 0.7,
+          "weather_dependent": true
+        },
+        {
+          "code": "TAKEAWAY",
+          "name": "Takeaway Counter",
+          "description": "Takeaway and delivery service area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.5
+        },
+        {
+          "code": "FUNCTION_ROOM",
+          "name": "Function Room",
+          "description": "Event and function space",
+          "capacity_based": true,
+          "coverage_multiplier": 0.9,
+          "event_dependent": true
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Functional departments within the operation",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "FRONT_OF_HOUSE",
+          "name": "Front of House",
+          "description": "Customer-facing service operations",
+          "departments": ["SERVICE", "HOST", "CASHIER"],
+          "modern_award_classification": "Food and beverage attendant"
+        },
+        {
+          "code": "BACK_OF_HOUSE",
+          "name": "Back of House",
+          "description": "Kitchen and food preparation operations",
+          "departments": ["KITCHEN", "PREP", "DISHWASH"],
+          "modern_award_classification": "Cook"
+        },
+        {
+          "code": "BAR_OPERATIONS",
+          "name": "Bar Operations",
+          "description": "Beverage service and bar management",
+          "departments": ["BAR_SERVICE", "BAR_PREP"],
+          "modern_award_classification": "Food and beverage attendant",
+          "mandatory_requirements": ["RSA_LICENSE"]
+        },
+        {
+          "code": "MANAGEMENT",
+          "name": "Management",
+          "description": "Supervisory and management roles",
+          "departments": ["FLOOR_MANAGEMENT", "KITCHEN_MANAGEMENT"],
+          "modern_award_classification": "Supervisor"
+        },
+        {
+          "code": "CLEANING",
+          "name": "Cleaning & Maintenance",
+          "description": "Facility cleaning and maintenance",
+          "departments": ["HOUSEKEEPING", "MAINTENANCE"],
+          "modern_award_classification": "Food and beverage attendant"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific job roles and positions",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "HEAD_CHEF",
+          "name": "Head Chef",
+          "description": "Senior kitchen leadership role",
+          "department": "BACK_OF_HOUSE",
+          "award_classification": "Cook grade 5",
+          "base_hourly_rate": 28.50,
+          "required_qualifications": ["FOOD_SAFETY", "COMMERCIAL_COOKERY"],
+          "coverage_priority": 1,
+          "replacement_roles": ["SOUS_CHEF", "SENIOR_COOK"]
+        },
+        {
+          "code": "SOUS_CHEF",
+          "name": "Sous Chef",
+          "description": "Second-in-command kitchen role",
+          "department": "BACK_OF_HOUSE",
+          "award_classification": "Cook grade 4",
+          "base_hourly_rate": 26.20,
+          "required_qualifications": ["FOOD_SAFETY", "COMMERCIAL_COOKERY"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_COOK", "HEAD_CHEF"]
+        },
+        {
+          "code": "SENIOR_COOK",
+          "name": "Senior Cook",
+          "description": "Experienced line cook",
+          "department": "BACK_OF_HOUSE",
+          "award_classification": "Cook grade 3",
+          "base_hourly_rate": 24.80,
+          "required_qualifications": ["FOOD_SAFETY"],
+          "coverage_priority": 3,
+          "replacement_roles": ["COOK", "SOUS_CHEF"]
+        },
+        {
+          "code": "COOK",
+          "name": "Cook",
+          "description": "General cooking role",
+          "department": "BACK_OF_HOUSE",
+          "award_classification": "Cook grade 2",
+          "base_hourly_rate": 23.40,
+          "required_qualifications": ["FOOD_SAFETY"],
+          "coverage_priority": 4,
+          "replacement_roles": ["KITCHEN_HAND", "SENIOR_COOK"]
+        },
+        {
+          "code": "KITCHEN_HAND",
+          "name": "Kitchen Hand",
+          "description": "Food preparation and cleaning support",
+          "department": "BACK_OF_HOUSE",
+          "award_classification": "Food and beverage attendant grade 1",
+          "base_hourly_rate": 21.90,
+          "required_qualifications": ["FOOD_SAFETY"],
+          "coverage_priority": 5,
+          "replacement_roles": ["COOK"]
+        },
+        {
+          "code": "RESTAURANT_MANAGER",
+          "name": "Restaurant Manager",
+          "description": "Overall restaurant operations management",
+          "department": "MANAGEMENT",
+          "award_classification": "Supervisor grade 1",
+          "base_hourly_rate": 30.20,
+          "required_qualifications": ["RSA_LICENSE", "FOOD_SAFETY"],
+          "coverage_priority": 1,
+          "replacement_roles": ["ASSISTANT_MANAGER", "SHIFT_SUPERVISOR"]
+        },
+        {
+          "code": "ASSISTANT_MANAGER",
+          "name": "Assistant Manager",
+          "description": "Assistant to restaurant manager",
+          "department": "MANAGEMENT",
+          "award_classification": "Supervisor grade 2",
+          "base_hourly_rate": 27.80,
+          "required_qualifications": ["RSA_LICENSE", "FOOD_SAFETY"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SHIFT_SUPERVISOR", "RESTAURANT_MANAGER"]
+        },
+        {
+          "code": "SHIFT_SUPERVISOR",
+          "name": "Shift Supervisor",
+          "description": "Shift-level supervision",
+          "department": "MANAGEMENT",
+          "award_classification": "Food and beverage attendant grade 4",
+          "base_hourly_rate": 25.10,
+          "required_qualifications": ["RSA_LICENSE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_WAITER", "ASSISTANT_MANAGER"]
+        },
+        {
+          "code": "SENIOR_WAITER",
+          "name": "Senior Waiter/Server",
+          "description": "Experienced front of house service",
+          "department": "FRONT_OF_HOUSE",
+          "award_classification": "Food and beverage attendant grade 3",
+          "base_hourly_rate": 23.70,
+          "required_qualifications": ["RSA_LICENSE"],
+          "coverage_priority": 2,
+          "replacement_roles": ["WAITER", "SHIFT_SUPERVISOR"]
+        },
+        {
+          "code": "WAITER",
+          "name": "Waiter/Server",
+          "description": "Customer service and table service",
+          "department": "FRONT_OF_HOUSE",
+          "award_classification": "Food and beverage attendant grade 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": ["RSA_LICENSE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_WAITER", "HOST"]
+        },
+        {
+          "code": "BARTENDER",
+          "name": "Bartender",
+          "description": "Bar service and beverage preparation",
+          "department": "BAR_OPERATIONS",
+          "award_classification": "Food and beverage attendant grade 3",
+          "base_hourly_rate": 23.70,
+          "required_qualifications": ["RSA_LICENSE", "COCKTAIL_MAKING"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_WAITER", "BAR_BACK"]
+        },
+        {
+          "code": "BAR_BACK",
+          "name": "Bar Back",
+          "description": "Bar support and preparation",
+          "department": "BAR_OPERATIONS",
+          "award_classification": "Food and beverage attendant grade 1",
+          "base_hourly_rate": 21.90,
+          "required_qualifications": ["RSA_LICENSE"],
+          "coverage_priority": 4,
+          "replacement_roles": ["BARTENDER"]
+        },
+        {
+          "code": "HOST",
+          "name": "Host/Hostess",
+          "description": "Customer greeting and seating",
+          "department": "FRONT_OF_HOUSE",
+          "award_classification": "Food and beverage attendant grade 1",
+          "base_hourly_rate": 21.90,
+          "required_qualifications": [],
+          "coverage_priority": 4,
+          "replacement_roles": ["WAITER"]
+        },
+        {
+          "code": "CASHIER",
+          "name": "Cashier",
+          "description": "Payment processing and register operations",
+          "department": "FRONT_OF_HOUSE",
+          "award_classification": "Food and beverage attendant grade 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": [],
+          "coverage_priority": 3,
+          "replacement_roles": ["WAITER", "HOST"]
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Required qualifications and certifications",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "RSA_LICENSE",
+          "name": "Responsible Service of Alcohol",
+          "description": "Required for serving alcohol in Australia",
+          "mandatory_for_roles": ["BARTENDER", "BAR_BACK", "WAITER", "SENIOR_WAITER", "SHIFT_SUPERVISOR", "ASSISTANT_MANAGER", "RESTAURANT_MANAGER"],
+          "renewal_period": "3_YEARS",
+          "state_specific": true
+        },
+        {
+          "code": "FOOD_SAFETY",
+          "name": "Food Safety Supervisor Certificate",
+          "description": "Required for food handling and preparation",
+          "mandatory_for_roles": ["HEAD_CHEF", "SOUS_CHEF", "SENIOR_COOK", "COOK", "KITCHEN_HAND"],
+          "renewal_period": "5_YEARS",
+          "state_specific": true
+        },
+        {
+          "code": "COMMERCIAL_COOKERY",
+          "name": "Commercial Cookery Qualification",
+          "description": "Formal cooking qualification (Cert III/IV or Diploma)",
+          "mandatory_for_roles": ["HEAD_CHEF", "SOUS_CHEF"],
+          "renewal_period": "PERMANENT",
+          "qualification_level": "CERTIFICATE_III_IV"
+        },
+        {
+          "code": "COCKTAIL_MAKING",
+          "name": "Cocktail Making/Mixology",
+          "description": "Specialized beverage preparation skills",
+          "mandatory_for_roles": ["BARTENDER"],
+          "renewal_period": "NONE",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "POS_SYSTEMS",
+          "name": "Point of Sale System Operation",
+          "description": "Experience with restaurant POS systems",
+          "mandatory_for_roles": ["CASHIER", "WAITER", "SENIOR_WAITER"],
+          "renewal_period": "NONE",
+          "skill_type": "TECHNICAL"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "quick_service_restaurant": {
+      "name": "Quick Service Restaurant",
+      "description": "Fast food, takeaway, counter service",
+      "minimum_coverage": {
+        "peak_hours": {
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "COOK", "minimum": 2},
+            {"role": "CASHIER", "minimum": 2},
+            {"role": "KITCHEN_HAND", "minimum": 1}
+          ]
+        },
+        "standard_hours": {
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "COOK", "minimum": 1},
+            {"role": "CASHIER", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "full_service_restaurant": {
+      "name": "Full Service Restaurant",
+      "description": "Table service restaurant with bar",
+      "minimum_coverage": {
+        "dinner_service": {
+          "roles_required": [
+            {"role": "RESTAURANT_MANAGER", "minimum": 1},
+            {"role": "HEAD_CHEF", "minimum": 1},
+            {"role": "COOK", "minimum": 2},
+            {"role": "SENIOR_WAITER", "minimum": 1},
+            {"role": "WAITER", "minimum": 3},
+            {"role": "BARTENDER", "minimum": 1},
+            {"role": "HOST", "minimum": 1},
+            {"role": "KITCHEN_HAND", "minimum": 1}
+          ]
+        },
+        "lunch_service": {
+          "roles_required": [
+            {"role": "SHIFT_SUPERVISOR", "minimum": 1},
+            {"role": "COOK", "minimum": 2},
+            {"role": "WAITER", "minimum": 2},
+            {"role": "HOST", "minimum": 1}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.25,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "evening_shift": {
+      "time_range": "18:00-00:00",
+      "multiplier": 1.15,
+      "applies_to": ["FRONT_OF_HOUSE", "BAR_OPERATIONS"]
+    },
+    "night_shift": {
+      "time_range": "00:00-06:00",
+      "multiplier": 1.30,
+      "applies_to": "ALL_ROLES"
+    }
+  },
+  "break_requirements": {
+    "unpaid_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": true
+    },
+    "paid_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES", 
+      "mandatory": false,
+      "coverage_required": false
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2023-05-26"
+  }
+}

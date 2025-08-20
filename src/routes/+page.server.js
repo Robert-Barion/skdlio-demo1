@@ -1,7 +1,7 @@
 import postgres from 'postgres'
 import { POSTGRES_URL } from '$env/static/private'
 
-const sql = postgres(POSTGRES_URL, { ssl: 'require' })
+const sql = postgres(POSTGRES_URL, { ssl: false })
 
 async function seed() {
   const createTable = await sql`
@@ -52,7 +52,8 @@ export async function load() {
       duration: duration,
     }
   } catch (error) {
-    if (error?.message === `relation "profiles" does not exist`) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    if (errorMessage === `relation "profiles" does not exist`) {
       console.log(
         'Table does not exist, creating and seeding it with dummy data now...'
       )

@@ -1,0 +1,499 @@
+{
+  "industry": {
+    "name": "Retail",
+    "code": "RETAIL",
+    "description": "General retail stores, fashion, electronics, department stores, and specialty retail operations",
+    "modern_award": "General Retail Industry Award 2020",
+    "award_code": "MA000004"
+  },
+  "cost_centre_types": {
+    "location": {
+      "name": "Location",
+      "description": "Physical retail areas and operational zones",
+      "hierarchy_level": 1,
+      "required": true,
+      "options": [
+        {
+          "code": "SALES_FLOOR",
+          "name": "Sales Floor",
+          "description": "Main customer retail area",
+          "capacity_based": true,
+          "coverage_multiplier": 1.0,
+          "customer_facing": true
+        },
+        {
+          "code": "CUSTOMER_SERVICE",
+          "name": "Customer Service",
+          "description": "Customer service desk and returns area",
+          "capacity_based": false,
+          "coverage_multiplier": 1.2,
+          "customer_facing": true,
+          "special_requirements": ["CUSTOMER_SERVICE_SKILLS"]
+        },
+        {
+          "code": "STOCKROOM",
+          "name": "Stockroom/Warehouse",
+          "description": "Inventory storage and receiving area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.6,
+          "customer_facing": false,
+          "special_requirements": ["MANUAL_HANDLING"]
+        },
+        {
+          "code": "FITTING_ROOMS",
+          "name": "Fitting Rooms",
+          "description": "Customer try-on area (fashion retail)",
+          "capacity_based": true,
+          "coverage_multiplier": 0.3,
+          "customer_facing": true,
+          "industry_specific": ["FASHION", "CLOTHING"]
+        },
+        {
+          "code": "CHECKOUT",
+          "name": "Checkout/Registers",
+          "description": "Point of sale and payment processing",
+          "capacity_based": true,
+          "coverage_multiplier": 1.1,
+          "customer_facing": true,
+          "special_requirements": ["CASH_HANDLING"]
+        },
+        {
+          "code": "ELECTRONICS_DEPT",
+          "name": "Electronics Department",
+          "description": "Specialized electronics section",
+          "capacity_based": true,
+          "coverage_multiplier": 0.8,
+          "customer_facing": true,
+          "industry_specific": ["ELECTRONICS"],
+          "special_requirements": ["ELECTRONICS_KNOWLEDGE"]
+        },
+        {
+          "code": "BEAUTY_COUNTER",
+          "name": "Beauty Counter",
+          "description": "Cosmetics and beauty consultation area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.5,
+          "customer_facing": true,
+          "industry_specific": ["DEPARTMENT_STORE", "PHARMACY"],
+          "special_requirements": ["BEAUTY_CERTIFICATION"]
+        },
+        {
+          "code": "RECEIVING_DOCK",
+          "name": "Receiving Dock",
+          "description": "Goods receiving and dispatch area",
+          "capacity_based": false,
+          "coverage_multiplier": 0.4,
+          "customer_facing": false,
+          "special_requirements": ["FORKLIFT_LICENSE"]
+        }
+      ]
+    },
+    "department": {
+      "name": "Department",
+      "description": "Retail operational departments",
+      "hierarchy_level": 2,
+      "required": true,
+      "options": [
+        {
+          "code": "SALES_OPERATIONS",
+          "name": "Sales Operations",
+          "description": "Direct customer sales and service",
+          "departments": ["FLOOR_SALES", "CUSTOMER_SERVICE", "CHECKOUT"],
+          "modern_award_classification": "Retail employee"
+        },
+        {
+          "code": "INVENTORY_MANAGEMENT",
+          "name": "Inventory Management",
+          "description": "Stock control and warehouse operations",
+          "departments": ["STOCKROOM", "RECEIVING", "MERCHANDISING"],
+          "modern_award_classification": "Retail employee"
+        },
+        {
+          "code": "SPECIALIZED_SALES",
+          "name": "Specialized Sales",
+          "description": "Department-specific sales expertise",
+          "departments": ["ELECTRONICS", "BEAUTY", "PHARMACY"],
+          "modern_award_classification": "Retail employee level 3"
+        },
+        {
+          "code": "MANAGEMENT",
+          "name": "Management",
+          "description": "Store and departmental management",
+          "departments": ["STORE_MANAGEMENT", "DEPARTMENT_MANAGEMENT"],
+          "modern_award_classification": "Retail manager"
+        },
+        {
+          "code": "VISUAL_MERCHANDISING",
+          "name": "Visual Merchandising",
+          "description": "Store presentation and displays",
+          "departments": ["VM", "STYLING"],
+          "modern_award_classification": "Retail employee level 4"
+        }
+      ]
+    },
+    "role": {
+      "name": "Role",
+      "description": "Specific retail positions and responsibilities",
+      "hierarchy_level": 3,
+      "required": true,
+      "options": [
+        {
+          "code": "STORE_MANAGER",
+          "name": "Store Manager",
+          "description": "Overall store operations and leadership",
+          "department": "MANAGEMENT",
+          "award_classification": "Retail manager level 1",
+          "base_hourly_rate": 32.50,
+          "required_qualifications": ["MANAGEMENT_EXPERIENCE", "RETAIL_OPERATIONS"],
+          "coverage_priority": 1,
+          "replacement_roles": ["ASSISTANT_MANAGER", "DEPARTMENT_MANAGER"]
+        },
+        {
+          "code": "ASSISTANT_MANAGER",
+          "name": "Assistant Store Manager",
+          "description": "Store management support and operations",
+          "department": "MANAGEMENT",
+          "award_classification": "Retail manager level 2",
+          "base_hourly_rate": 29.80,
+          "required_qualifications": ["RETAIL_EXPERIENCE", "SUPERVISORY_SKILLS"],
+          "coverage_priority": 2,
+          "replacement_roles": ["DEPARTMENT_MANAGER", "STORE_MANAGER"]
+        },
+        {
+          "code": "DEPARTMENT_MANAGER",
+          "name": "Department Manager",
+          "description": "Departmental operations and staff supervision",
+          "department": "MANAGEMENT",
+          "award_classification": "Retail employee level 6",
+          "base_hourly_rate": 27.20,
+          "required_qualifications": ["RETAIL_EXPERIENCE", "PRODUCT_KNOWLEDGE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT", "ASSISTANT_MANAGER"]
+        },
+        {
+          "code": "TEAM_LEADER",
+          "name": "Team Leader/Supervisor",
+          "description": "Team supervision and floor management",
+          "department": "SALES_OPERATIONS",
+          "award_classification": "Retail employee level 5",
+          "base_hourly_rate": 25.60,
+          "required_qualifications": ["RETAIL_EXPERIENCE", "LEADERSHIP_SKILLS"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT", "DEPARTMENT_MANAGER"]
+        },
+        {
+          "code": "SENIOR_SALES_ASSISTANT",
+          "name": "Senior Sales Assistant",
+          "description": "Experienced sales with additional responsibilities",
+          "department": "SALES_OPERATIONS",
+          "award_classification": "Retail employee level 4",
+          "base_hourly_rate": 24.10,
+          "required_qualifications": ["RETAIL_EXPERIENCE", "CUSTOMER_SERVICE"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SALES_ASSISTANT", "TEAM_LEADER"]
+        },
+        {
+          "code": "SALES_ASSISTANT",
+          "name": "Sales Assistant",
+          "description": "General retail sales and customer service",
+          "department": "SALES_OPERATIONS",
+          "award_classification": "Retail employee level 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": ["CUSTOMER_SERVICE"],
+          "coverage_priority": 4,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT", "CASHIER"]
+        },
+        {
+          "code": "CASHIER",
+          "name": "Cashier",
+          "description": "Point of sale operations and payment processing",
+          "department": "SALES_OPERATIONS",
+          "award_classification": "Retail employee level 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": ["CASH_HANDLING", "POS_SYSTEMS"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SALES_ASSISTANT", "SENIOR_SALES_ASSISTANT"]
+        },
+        {
+          "code": "CUSTOMER_SERVICE_REP",
+          "name": "Customer Service Representative",
+          "description": "Specialized customer service and returns",
+          "department": "SALES_OPERATIONS",
+          "award_classification": "Retail employee level 3",
+          "base_hourly_rate": 23.30,
+          "required_qualifications": ["CUSTOMER_SERVICE", "PROBLEM_SOLVING"],
+          "coverage_priority": 2,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT", "SALES_ASSISTANT"]
+        },
+        {
+          "code": "STOCK_ASSOCIATE",
+          "name": "Stock Associate",
+          "description": "Inventory management and stockroom operations",
+          "department": "INVENTORY_MANAGEMENT",
+          "award_classification": "Retail employee level 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": ["MANUAL_HANDLING", "INVENTORY_SYSTEMS"],
+          "coverage_priority": 4,
+          "replacement_roles": ["SALES_ASSISTANT", "RECEIVING_CLERK"]
+        },
+        {
+          "code": "RECEIVING_CLERK",
+          "name": "Receiving Clerk",
+          "description": "Goods receiving and inventory processing",
+          "department": "INVENTORY_MANAGEMENT",
+          "award_classification": "Retail employee level 2",
+          "base_hourly_rate": 22.60,
+          "required_qualifications": ["MANUAL_HANDLING", "COMPUTER_LITERACY"],
+          "coverage_priority": 5,
+          "replacement_roles": ["STOCK_ASSOCIATE"]
+        },
+        {
+          "code": "VISUAL_MERCHANDISER",
+          "name": "Visual Merchandiser",
+          "description": "Store displays and product presentation",
+          "department": "VISUAL_MERCHANDISING",
+          "award_classification": "Retail employee level 4",
+          "base_hourly_rate": 24.10,
+          "required_qualifications": ["VISUAL_MERCHANDISING", "CREATIVE_SKILLS"],
+          "coverage_priority": 5,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT"]
+        },
+        {
+          "code": "ELECTRONICS_SPECIALIST",
+          "name": "Electronics Specialist",
+          "description": "Technical sales and product expertise",
+          "department": "SPECIALIZED_SALES",
+          "award_classification": "Retail employee level 3",
+          "base_hourly_rate": 23.30,
+          "required_qualifications": ["ELECTRONICS_KNOWLEDGE", "TECHNICAL_SALES"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT", "SALES_ASSISTANT"]
+        },
+        {
+          "code": "BEAUTY_CONSULTANT",
+          "name": "Beauty Consultant",
+          "description": "Cosmetics sales and customer consultation",
+          "department": "SPECIALIZED_SALES",
+          "award_classification": "Retail employee level 3",
+          "base_hourly_rate": 23.30,
+          "required_qualifications": ["BEAUTY_CERTIFICATION", "SALES_SKILLS"],
+          "coverage_priority": 3,
+          "replacement_roles": ["SENIOR_SALES_ASSISTANT"]
+        }
+      ]
+    },
+    "skill_requirements": {
+      "name": "Skill Requirements",
+      "description": "Required qualifications and competencies",
+      "hierarchy_level": 4,
+      "required": false,
+      "options": [
+        {
+          "code": "CUSTOMER_SERVICE",
+          "name": "Customer Service Skills",
+          "description": "Professional customer service and communication skills",
+          "mandatory_for_roles": ["SALES_ASSISTANT", "SENIOR_SALES_ASSISTANT", "CUSTOMER_SERVICE_REP", "TEAM_LEADER"],
+          "renewal_period": "NONE",
+          "skill_type": "CORE"
+        },
+        {
+          "code": "CASH_HANDLING",
+          "name": "Cash Handling Certification",
+          "description": "Safe cash handling and POS operation",
+          "mandatory_for_roles": ["CASHIER", "CUSTOMER_SERVICE_REP", "TEAM_LEADER"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "OPERATIONAL"
+        },
+        {
+          "code": "POS_SYSTEMS",
+          "name": "Point of Sale Systems",
+          "description": "Retail POS system operation and troubleshooting",
+          "mandatory_for_roles": ["CASHIER", "SALES_ASSISTANT", "SENIOR_SALES_ASSISTANT"],
+          "renewal_period": "NONE",
+          "skill_type": "TECHNICAL"
+        },
+        {
+          "code": "MANUAL_HANDLING",
+          "name": "Manual Handling Certification",
+          "description": "Safe lifting and manual handling practices",
+          "mandatory_for_roles": ["STOCK_ASSOCIATE", "RECEIVING_CLERK", "VISUAL_MERCHANDISER"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "SAFETY"
+        },
+        {
+          "code": "FORKLIFT_LICENSE",
+          "name": "Forklift License",
+          "description": "Licensed forklift operation",
+          "mandatory_for_roles": ["RECEIVING_CLERK"],
+          "renewal_period": "3_YEARS",
+          "skill_type": "EQUIPMENT"
+        },
+        {
+          "code": "ELECTRONICS_KNOWLEDGE",
+          "name": "Electronics Product Knowledge",
+          "description": "Technical knowledge of electronic products",
+          "mandatory_for_roles": ["ELECTRONICS_SPECIALIST"],
+          "renewal_period": "NONE",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "BEAUTY_CERTIFICATION",
+          "name": "Beauty/Cosmetics Certification",
+          "description": "Certified beauty consultant training",
+          "mandatory_for_roles": ["BEAUTY_CONSULTANT"],
+          "renewal_period": "2_YEARS",
+          "skill_type": "SPECIALIZATION"
+        },
+        {
+          "code": "VISUAL_MERCHANDISING",
+          "name": "Visual Merchandising Certification",
+          "description": "Store display and presentation skills",
+          "mandatory_for_roles": ["VISUAL_MERCHANDISER"],
+          "renewal_period": "NONE",
+          "skill_type": "CREATIVE"
+        },
+        {
+          "code": "INVENTORY_SYSTEMS",
+          "name": "Inventory Management Systems",
+          "description": "Stock control and inventory software",
+          "mandatory_for_roles": ["STOCK_ASSOCIATE", "RECEIVING_CLERK", "DEPARTMENT_MANAGER"],
+          "renewal_period": "NONE",
+          "skill_type": "TECHNICAL"
+        }
+      ]
+    }
+  },
+  "coverage_templates": {
+    "small_specialty_store": {
+      "name": "Small Specialty Store",
+      "description": "Independent or small chain specialty retail",
+      "minimum_coverage": {
+        "peak_hours": {
+          "roles_required": [
+            {"role": "TEAM_LEADER", "minimum": 1},
+            {"role": "SALES_ASSISTANT", "minimum": 2},
+            {"role": "CASHIER", "minimum": 1}
+          ]
+        },
+        "standard_hours": {
+          "roles_required": [
+            {"role": "SENIOR_SALES_ASSISTANT", "minimum": 1},
+            {"role": "SALES_ASSISTANT", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "department_store": {
+      "name": "Department Store",
+      "description": "Large format retail with multiple departments",
+      "minimum_coverage": {
+        "peak_hours": {
+          "roles_required": [
+            {"role": "STORE_MANAGER", "minimum": 1},
+            {"role": "DEPARTMENT_MANAGER", "minimum": 2},
+            {"role": "TEAM_LEADER", "minimum": 3},
+            {"role": "SALES_ASSISTANT", "minimum": 8},
+            {"role": "CASHIER", "minimum": 4},
+            {"role": "CUSTOMER_SERVICE_REP", "minimum": 2},
+            {"role": "STOCK_ASSOCIATE", "minimum": 2}
+          ]
+        },
+        "standard_hours": {
+          "roles_required": [
+            {"role": "DEPARTMENT_MANAGER", "minimum": 1},
+            {"role": "TEAM_LEADER", "minimum": 2},
+            {"role": "SALES_ASSISTANT", "minimum": 4},
+            {"role": "CASHIER", "minimum": 2},
+            {"role": "STOCK_ASSOCIATE", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "electronics_retailer": {
+      "name": "Electronics Retailer",
+      "description": "Specialized electronics and technology retail",
+      "minimum_coverage": {
+        "peak_hours": {
+          "roles_required": [
+            {"role": "STORE_MANAGER", "minimum": 1},
+            {"role": "ELECTRONICS_SPECIALIST", "minimum": 3},
+            {"role": "SALES_ASSISTANT", "minimum": 2},
+            {"role": "CASHIER", "minimum": 2},
+            {"role": "CUSTOMER_SERVICE_REP", "minimum": 1}
+          ]
+        },
+        "standard_hours": {
+          "roles_required": [
+            {"role": "ELECTRONICS_SPECIALIST", "minimum": 2},
+            {"role": "SALES_ASSISTANT", "minimum": 1},
+            {"role": "CASHIER", "minimum": 1}
+          ]
+        }
+      }
+    }
+  },
+  "penalty_rates": {
+    "saturday": {
+      "multiplier": 1.25,
+      "applies_to": "ALL_ROLES"
+    },
+    "sunday": {
+      "multiplier": 1.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "public_holiday": {
+      "multiplier": 2.5,
+      "applies_to": "ALL_ROLES"
+    },
+    "evening_shift": {
+      "time_range": "18:00-21:00",
+      "multiplier": 1.25,
+      "applies_to": "NON_MANAGEMENT"
+    },
+    "late_night": {
+      "time_range": "21:00-24:00",
+      "multiplier": 1.5,
+      "applies_to": "NON_MANAGEMENT"
+    }
+  },
+  "break_requirements": {
+    "unpaid_break": {
+      "shift_duration_minimum": "5_HOURS",
+      "break_duration": "30_MINUTES",
+      "mandatory": true,
+      "coverage_required": true
+    },
+    "paid_break": {
+      "shift_duration_minimum": "4_HOURS",
+      "break_duration": "15_MINUTES",
+      "mandatory": true,
+      "coverage_required": false
+    }
+  },
+  "seasonal_adjustments": {
+    "christmas_trading": {
+      "period": "01-12 to 24-12",
+      "coverage_multiplier": 1.5,
+      "extended_hours": true,
+      "additional_roles": ["CASUAL_SALES_ASSISTANT"]
+    },
+    "boxing_day_sales": {
+      "period": "26-12 to 31-12",
+      "coverage_multiplier": 2.0,
+      "extended_hours": true,
+      "mandatory_roles": ["CUSTOMER_SERVICE_REP", "TEAM_LEADER"]
+    },
+    "back_to_school": {
+      "period": "15-01 to 15-02",
+      "coverage_multiplier": 1.3,
+      "department_specific": ["ELECTRONICS", "CLOTHING"]
+    }
+  },
+  "metadata": {
+    "template_version": "1.0",
+    "created_date": "2025-01-18",
+    "compliance_review_date": "2025-01-18",
+    "next_review_date": "2025-07-18",
+    "award_effective_date": "2020-02-27"
+  }
+}
