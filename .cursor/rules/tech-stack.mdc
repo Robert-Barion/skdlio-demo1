@@ -1,0 +1,326 @@
+---
+alwaysApply: true
+---
+
+
+## Tech Stack Rules
+
+### 1. Languages & Frameworks
+- **TypeScript** is required for all frontend and backend code. Use strict typing and avoid `any`.
+- **SvelteKit 5** is the only frontend framework. Follow best practice architecture for SvelteKit 5:
+  - Use Svelte files (`.svelte`) for UI, and SvelteKit 5 routing conventions.
+  - Organize code by feature or domain where possible.
+  - Use SvelteKit's file-based routing, server functions, and form actions as per official recommendations.
+- **SvelteKit 5 Runes Mode** must be enabled for all Svelte components:
+  - Use `<script lang="ts" runes>` in all Svelte components.
+  - Use the new runes syntax for reactivity (`$state`, `@effect`, `@memo`).
+  - Avoid legacy `$:` reactivity; prefer runes (`$state`, `@effect`, etc.).
+  - Use `export let` for props, and `const` for local state.
+  - Follow best practice for state management and reactivity as outlined in the SvelteKit 5 documentation.
+- **TailwindCSS** is required for all styling. Do not use raw CSS or SCSS unless absolutely necessary. Follow best practice for utility-first styling.
+
+### 2. Component Library
+- **shadcn-svelte** is the only approved UI component library.
+  - Use shadcn-svelte components for all UI elements (buttons, dialogs, forms, etc.).
+  - Do not use or import components from other UI libraries.
+  - Custom components must follow shadcn-svelte and design system conventions.
+  - Extend shadcn-svelte components only when necessary and document all customizations.
+  - Always use TailwindCSS utility classes in conjunction with shadcn-svelte components for layout and spacing.
+  - Reference [shadcn-svelte documentation](https://ui.shadcn.com/docs/components) for usage and customization patterns.
+  - Follow best practice for component composition, accessibility, and customization.
+
+### 3. Backend & Database - SUPABASE ONLY
+- **Supabase is the ONLY backend platform allowed.** No traditional backend servers, Express.js, or other backend frameworks.
+- **Supabase Database (PostgreSQL)** for all data storage and queries:
+  - Use Supabase client libraries (`@supabase/supabase-js`) for all database operations.
+  - Use Row Level Security (RLS) policies for all data access control.
+  - Use Supabase RPC (remote procedure calls) for complex business logic.
+  - Use database functions and triggers for data validation and business rules.
+  - Use Supabase migrations for all schema changes.
+  - **ALWAYS use the dbhub MCP for applying database migrations** - never use terminal commands or other methods for database schema changes.
+- **Supabase Edge Functions** for all server-side logic:
+  - Use Edge Functions for complex business logic, external API integrations, and data processing.
+  - Use Edge Functions for operations requiring elevated privileges or service role access.
+  - Use Edge Functions for scheduled tasks, webhooks, and background processing.
+  - Use Edge Functions for file processing, image manipulation, and document generation.
+  - Use Edge Functions for authentication flows, payment processing, and third-party integrations.
+- **Supabase Auth** for all authentication and authorization:
+  - Use Supabase Auth for user registration, login, password reset, and session management.
+  - Use Supabase Auth for social login providers and SSO integration.
+  - Use Supabase Auth for role-based access control and user management.
+- **Supabase Storage** for all file storage:
+  - Use Supabase Storage for file uploads, images, documents, and media files.
+  - Use signed URLs for secure file access and download.
+  - Use Storage policies for access control and file permissions.
+
+### 4. APIs & Data - SUPABASE PATTERNS ONLY
+- **Use Supabase client methods** for all data access:
+  - Use `supabase.from().select()` for read operations.
+  - Use `supabase.from().insert()`, `supabase.from().update()`, `supabase.from().delete()` for mutations.
+  - Use `supabase.rpc()` for custom database functions and complex queries.
+  - Use `supabase.auth` for all authentication operations.
+  - Use `supabase.storage` for all file operations.
+- **Use SvelteKit 5 server functions** only for:
+  - Data fetching in `load` functions using Supabase client.
+  - Form actions that call Supabase client methods.
+  - Server-side rendering with Supabase data.
+- **Use Supabase Edge Functions** for:
+  - Complex business logic that can't be handled in database functions.
+  - External API integrations and webhooks.
+  - Operations requiring service role access or elevated privileges.
+  - Background processing and scheduled tasks.
+- **Do NOT use traditional REST APIs** - all data access must go through Supabase client or Edge Functions.
+
+### 5. Testing
+- **Vitest** or **Jest** for unit/integration tests.
+- **Playwright** for end-to-end (E2E) tests.
+- Write tests before implementing features (TDD).
+- Test Supabase operations, Edge Functions, and client interactions.
+- Follow best practice for test organization, coverage, and maintainability.
+
+### 6. DevOps & Automation
+- Use **GitHub Actions** for CI/CD.
+- Deploy only to **Vercel** (frontend) and **Supabase** (backend).
+- Deploy Edge Functions to Supabase using `supabase functions deploy`.
+- Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for all commit messages.
+- Follow best practice for CI/CD pipeline configuration and environment management.
+
+### 7. Linting & Formatting
+- All code must be linted and formatted (ESLint, Prettier).
+- No linter or type errors allowed in PRs.
+- Follow best practice for code style and consistency.
+
+### 8. Documentation
+- Update Markdown docs, API references, and changelogs with every change.
+- Document all Supabase tables, policies, functions, and Edge Functions.
+- Document all public APIs, components, and business logic.
+- Follow best practice for clear, concise, and up-to-date documentation.
+
+### 9. Architecture & Patterns - SUPABASE-FIRST
+- **Follow Supabase-first architecture patterns:**
+  - Frontend (SvelteKit) → Supabase Client → Supabase Database/Edge Functions
+  - Use database functions and RPC for business logic when possible.
+  - Use Edge Functions only when database functions are insufficient.
+  - Use RLS policies for all data access control.
+  - Use Supabase Auth for all authentication flows.
+- Follow existing project structure and conventions.
+- Do not introduce new libraries or patterns without approval.
+- Use Svelte stores for state management.
+- Use shadcn-svelte and design system components for all UI.
+
+### 10. Security & Compliance - SUPABASE SECURITY
+- Never commit secrets or credentials.
+- Use Supabase Auth for all authentication/authorization.
+- Use RLS policies for all data access control.
+- Use service role keys only in Edge Functions, never in client code.
+- Validate all user input on both client and server.
+- Follow best practice for security, privacy, and compliance.
+
+### 11. Accessibility & UX
+- All UI must be accessible (a11y) and responsive.
+- Use semantic HTML and ARIA attributes as needed.
+- Follow design system and Figma specs for all UI work.
+- Use shadcn-svelte components' built-in accessibility features.
+- Follow best practice for accessibility and user experience.
+
+### 12. SvelteKit 5 & Runes Mode Specifics
+- All new Svelte components must use runes mode (`<script lang="ts" runes>`).
+- Use `$state` for local state, `@effect` for side effects, and `@memo` for derived values.
+- Avoid legacy Svelte reactivity (`$:`, `$store`); migrate to runes syntax.
+- Use SvelteKit 5's new routing, form actions, and server function conventions.
+- Review [SvelteKit 5 migration guide](https://kit.svelte.dev/docs/migrating) for best practices and syntax updates.
+- Follow best practice for migration, syntax, and new features adoption.
+
+### 13. Supabase Implementation Guidelines
+- **When to use Supabase Database:**
+  - All CRUD operations (Create, Read, Update, Delete)
+  - Data relationships and joins
+  - Real-time subscriptions
+  - Data validation and constraints
+  - Simple business logic that can be expressed in SQL
+- **When to use Supabase Edge Functions:**
+  - Complex business logic that can't be expressed in SQL
+  - External API integrations and webhooks
+  - File processing and manipulation
+  - Operations requiring service role access
+  - Background processing and scheduled tasks
+  - Payment processing and third-party integrations
+  - Authentication flows requiring custom logic
+- **When to use Supabase RPC:**
+  - Complex queries that can't be expressed with client methods
+  - Business logic that should be executed at the database level
+  - Operations requiring multiple database operations in a transaction
+- **When to use SvelteKit server functions:**
+  - Data fetching for server-side rendering
+  - Form actions that call Supabase client methods
+  - Operations that need to run on the server but don't require elevated privileges
+
+
+
+
+
+
+
+
+
+
+## Tech Stack Rules
+
+### 1. Languages & Frameworks
+- **TypeScript** is required for all frontend and backend code. Use strict typing and avoid `any`.
+- **SvelteKit 5** is the only frontend framework. Follow best practice architecture for SvelteKit 5:
+  - Use Svelte files (`.svelte`) for UI, and SvelteKit 5 routing conventions.
+  - Organize code by feature or domain where possible.
+  - Use SvelteKit's file-based routing, server functions, and form actions as per official recommendations.
+- **SvelteKit 5 Runes Mode** must be enabled for all Svelte components:
+  - Use `<script lang="ts" runes>` in all Svelte components.
+  - Use the new runes syntax for reactivity (`$state`, `@effect`, `@memo`).
+  - Avoid legacy `$:` reactivity; prefer runes (`$state`, `@effect`, etc.).
+  - Use `export let` for props, and `const` for local state.
+  - Follow best practice for state management and reactivity as outlined in the SvelteKit 5 documentation.
+- **TailwindCSS** is required for all styling. Do not use raw CSS or SCSS unless absolutely necessary. Follow best practice for utility-first styling.
+
+### 2. Component Library
+- **shadcn-svelte** is the only approved UI component library.
+  - Use shadcn-svelte components for all UI elements (buttons, dialogs, forms, etc.).
+  - Do not use or import components from other UI libraries.
+  - Custom components must follow shadcn-svelte and design system conventions.
+  - Extend shadcn-svelte components only when necessary and document all customizations.
+  - Always use TailwindCSS utility classes in conjunction with shadcn-svelte components for layout and spacing.
+  - Reference [shadcn-svelte documentation](https://ui.shadcn.com/docs/components) for usage and customization patterns.
+  - Follow best practice for component composition, accessibility, and customization.
+
+### 3. Backend & Database - SUPABASE ONLY
+- **Supabase is the ONLY backend platform allowed.** No traditional backend servers, Express.js, or other backend frameworks.
+- **Supabase Database (PostgreSQL)** for all data storage and queries:
+  - Use Supabase client libraries (`@supabase/supabase-js`) for all database operations.
+  - Use Row Level Security (RLS) policies for all data access control.
+  - Use Supabase RPC (remote procedure calls) for complex business logic.
+  - Use database functions and triggers for data validation and business rules.
+  - Use Supabase migrations for all schema changes.
+  - **ALWAYS use the dbhub MCP for applying database migrations** - never use terminal commands or other methods for database schema changes.
+- **Supabase Edge Functions** for all server-side logic:
+  - Use Edge Functions for complex business logic, external API integrations, and data processing.
+  - Use Edge Functions for operations requiring elevated privileges or service role access.
+  - Use Edge Functions for scheduled tasks, webhooks, and background processing.
+  - Use Edge Functions for file processing, image manipulation, and document generation.
+  - Use Edge Functions for authentication flows, payment processing, and third-party integrations.
+- **Supabase Auth** for all authentication and authorization:
+  - Use Supabase Auth for user registration, login, password reset, and session management.
+  - Use Supabase Auth for social login providers and SSO integration.
+  - Use Supabase Auth for role-based access control and user management.
+- **Supabase Storage** for all file storage:
+  - Use Supabase Storage for file uploads, images, documents, and media files.
+  - Use signed URLs for secure file access and download.
+  - Use Storage policies for access control and file permissions.
+
+### 4. APIs & Data - SUPABASE PATTERNS ONLY
+- **Use Supabase client methods** for all data access:
+  - Use `supabase.from().select()` for read operations.
+  - Use `supabase.from().insert()`, `supabase.from().update()`, `supabase.from().delete()` for mutations.
+  - Use `supabase.rpc()` for custom database functions and complex queries.
+  - Use `supabase.auth` for all authentication operations.
+  - Use `supabase.storage` for all file operations.
+- **Use SvelteKit 5 server functions** only for:
+  - Data fetching in `load` functions using Supabase client.
+  - Form actions that call Supabase client methods.
+  - Server-side rendering with Supabase data.
+- **Use Supabase Edge Functions** for:
+  - Complex business logic that can't be handled in database functions.
+  - External API integrations and webhooks.
+  - Operations requiring service role access or elevated privileges.
+  - Background processing and scheduled tasks.
+- **Do NOT use traditional REST APIs** - all data access must go through Supabase client or Edge Functions.
+
+### 5. Testing
+- **Vitest** or **Jest** for unit/integration tests.
+- **Playwright** for end-to-end (E2E) tests.
+- Write tests before implementing features (TDD).
+- Test Supabase operations, Edge Functions, and client interactions.
+- Follow best practice for test organization, coverage, and maintainability.
+
+### 6. DevOps & Automation
+- Use **GitHub Actions** for CI/CD.
+- Deploy only to **Vercel** (frontend) and **Supabase** (backend).
+- Deploy Edge Functions to Supabase using `supabase functions deploy`.
+- Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for all commit messages.
+- Follow best practice for CI/CD pipeline configuration and environment management.
+
+### 7. Linting & Formatting
+- All code must be linted and formatted (ESLint, Prettier).
+- No linter or type errors allowed in PRs.
+- Follow best practice for code style and consistency.
+
+### 8. Documentation
+- Update Markdown docs, API references, and changelogs with every change.
+- Document all Supabase tables, policies, functions, and Edge Functions.
+- Document all public APIs, components, and business logic.
+- Follow best practice for clear, concise, and up-to-date documentation.
+
+### 9. Architecture & Patterns - SUPABASE-FIRST
+- **Follow Supabase-first architecture patterns:**
+  - Frontend (SvelteKit) → Supabase Client → Supabase Database/Edge Functions
+  - Use database functions and RPC for business logic when possible.
+  - Use Edge Functions only when database functions are insufficient.
+  - Use RLS policies for all data access control.
+  - Use Supabase Auth for all authentication flows.
+- Follow existing project structure and conventions.
+- Do not introduce new libraries or patterns without approval.
+- Use Svelte stores for state management.
+- Use shadcn-svelte and design system components for all UI.
+
+### 10. Security & Compliance - SUPABASE SECURITY
+- Never commit secrets or credentials.
+- Use Supabase Auth for all authentication/authorization.
+- Use RLS policies for all data access control.
+- Use service role keys only in Edge Functions, never in client code.
+- Validate all user input on both client and server.
+- Follow best practice for security, privacy, and compliance.
+
+### 11. Accessibility & UX
+- All UI must be accessible (a11y) and responsive.
+- Use semantic HTML and ARIA attributes as needed.
+- Follow design system and Figma specs for all UI work.
+- Use shadcn-svelte components' built-in accessibility features.
+- Follow best practice for accessibility and user experience.
+
+### 12. SvelteKit 5 & Runes Mode Specifics
+- All new Svelte components must use runes mode (`<script lang="ts" runes>`).
+- Use `$state` for local state, `@effect` for side effects, and `@memo` for derived values.
+- Avoid legacy Svelte reactivity (`$:`, `$store`); migrate to runes syntax.
+- Use SvelteKit 5's new routing, form actions, and server function conventions.
+- Review [SvelteKit 5 migration guide](https://kit.svelte.dev/docs/migrating) for best practices and syntax updates.
+- Follow best practice for migration, syntax, and new features adoption.
+
+### 13. Supabase Implementation Guidelines
+- **When to use Supabase Database:**
+  - All CRUD operations (Create, Read, Update, Delete)
+  - Data relationships and joins
+  - Real-time subscriptions
+  - Data validation and constraints
+  - Simple business logic that can be expressed in SQL
+- **When to use Supabase Edge Functions:**
+  - Complex business logic that can't be expressed in SQL
+  - External API integrations and webhooks
+  - File processing and manipulation
+  - Operations requiring service role access
+  - Background processing and scheduled tasks
+  - Payment processing and third-party integrations
+  - Authentication flows requiring custom logic
+- **When to use Supabase RPC:**
+  - Complex queries that can't be expressed with client methods
+  - Business logic that should be executed at the database level
+  - Operations requiring multiple database operations in a transaction
+- **When to use SvelteKit server functions:**
+  - Data fetching for server-side rendering
+  - Form actions that call Supabase client methods
+  - Operations that need to run on the server but don't require elevated privileges
+
+
+
+
+
+
+
+
+

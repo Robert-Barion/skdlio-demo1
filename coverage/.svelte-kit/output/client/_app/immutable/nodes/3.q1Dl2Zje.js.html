@@ -1,0 +1,346 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for .svelte-kit/output/client/_app/immutable/nodes/3.q1Dl2Zje.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../../../index.html">All files</a> / <a href="index.html">.svelte-kit/output/client/_app/immutable/nodes</a> 3.q1Dl2Zje.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/87</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/87</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >import{c as A,l as F}from"../chunks/BXeJtcmA.js";import"../chunks/BwAIGSRm.js";import{p as B,i as s,av as S,M as E,N as k,a as h,b as M,F as x,e as w,s as _,j as m,m as H,n as q,aw as oe,aW as ne,f as K,q as z,r as y,at as ie}from"../chunks/BOG7nG_a.js";import{a as Q}from"../chunks/CyX5V6SW.js";import{i as O}from"../chunks/D3y3XIqd.js";import{i as le}from"../chunks/CwQ_te68.js";import{I as W,B as J,t as T,l as de}from"../chunks/DkqLAT05.js";import{B as ce}from"../chunks/CmbfFBBl.js";import{s as g}from"../chunks/DejurFF8.js";import{i as ue,g as me}from"../chunks/Cbi2EHvF.js";import{s as V}from"../chunks/Cx_MLDA1.js";import{l as X,b as Y}from"../chunks/BA-ZE-A9.js";import{I as Z}from"../chunks/C8XCe5fY.js";$[x]="node_modules/.pnpm/lucide-svelte@0.540.0_svelte@5.38.2/node_modules/lucide-svelte/dist/icons/eye-off.svelte";function $(p,e){A(new.target);const t=X(e,["children","$$slots","$$events","$$legacy"]);B(e,!1,$);/**<span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" ></span></span></span>
+<span class="cstat-no" title="statement not covered" > * @license lucide-svelte v0.540.0 - ISC</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * ISC License</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Permission to use, copy, modify, and/or distribute this software for any</span>
+<span class="cstat-no" title="statement not covered" > * purpose with or without fee is hereby granted, provided that the above</span>
+<span class="cstat-no" title="statement not covered" > * copyright notice and this permission notice appear in all copies.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES</span>
+<span class="cstat-no" title="statement not covered" > * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF</span>
+<span class="cstat-no" title="statement not covered" > * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR</span>
+<span class="cstat-no" title="statement not covered" > * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES</span>
+<span class="cstat-no" title="statement not covered" > * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN</span>
+<span class="cstat-no" title="statement not covered" > * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF</span>
+<span class="cstat-no" title="statement not covered" > * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * ---</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * The MIT License (MIT) (for portions derived from Feather)</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Copyright (c) 2013-2023 Cole Bemis</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Permission is hereby granted, free of charge, to any person obtaining a copy</span>
+<span class="cstat-no" title="statement not covered" > * of this software and associated documentation files (the "Software"), to deal</span>
+<span class="cstat-no" title="statement not covered" > * in the Software without restriction, including without limitation the rights</span>
+<span class="cstat-no" title="statement not covered" > * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell</span>
+<span class="cstat-no" title="statement not covered" > * copies of the Software, and to permit persons to whom the Software is</span>
+<span class="cstat-no" title="statement not covered" > * furnished to do so, subject to the following conditions:</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * The above copyright notice and this permission notice shall be included in all</span>
+<span class="cstat-no" title="statement not covered" > * copies or substantial portions of the Software.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR</span>
+<span class="cstat-no" title="statement not covered" > * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,</span>
+<span class="cstat-no" title="statement not covered" > * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE</span>
+<span class="cstat-no" title="statement not covered" > * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER</span>
+<span class="cstat-no" title="statement not covered" > * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,</span>
+<span class="cstat-no" title="statement not covered" > * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</span>
+<span class="cstat-no" title="statement not covered" > * SOFTWARE.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > */const a=[["path",{d:"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"}],["path",{d:"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{d:"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{d:"m2 2 20 20"}]];return s(()=&gt;Z(p,Y({name:"eye-off"},()=&gt;t,{get iconNode(){return a},children:S($,(i,l)=&gt;{var f=E(),v=k(f);V(v,e,"default",{},null),h(i,f)}),$$slots:{default:!0}})),"component",$,60,0,{componentTag:"Icon"}),M({...F()})}P[x]="node_modules/.pnpm/lucide-svelte@0.540.0_svelte@5.38.2/node_modules/lucide-svelte/dist/icons/eye.svelte";function P(p,e){A(new.target);const t=X(e,["children","$$slots","$$events","$$legacy"]);B(e,!1,P);/**</span>
+<span class="cstat-no" title="statement not covered" > * @license lucide-svelte v0.540.0 - ISC</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * ISC License</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Permission to use, copy, modify, and/or distribute this software for any</span>
+<span class="cstat-no" title="statement not covered" > * purpose with or without fee is hereby granted, provided that the above</span>
+<span class="cstat-no" title="statement not covered" > * copyright notice and this permission notice appear in all copies.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES</span>
+<span class="cstat-no" title="statement not covered" > * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF</span>
+<span class="cstat-no" title="statement not covered" > * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR</span>
+<span class="cstat-no" title="statement not covered" > * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES</span>
+<span class="cstat-no" title="statement not covered" > * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN</span>
+<span class="cstat-no" title="statement not covered" > * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF</span>
+<span class="cstat-no" title="statement not covered" > * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * ---</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * The MIT License (MIT) (for portions derived from Feather)</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Copyright (c) 2013-2023 Cole Bemis</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Permission is hereby granted, free of charge, to any person obtaining a copy</span>
+<span class="cstat-no" title="statement not covered" > * of this software and associated documentation files (the "Software"), to deal</span>
+<span class="cstat-no" title="statement not covered" > * in the Software without restriction, including without limitation the rights</span>
+<span class="cstat-no" title="statement not covered" > * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell</span>
+<span class="cstat-no" title="statement not covered" > * copies of the Software, and to permit persons to whom the Software is</span>
+<span class="cstat-no" title="statement not covered" > * furnished to do so, subject to the following conditions:</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * The above copyright notice and this permission notice shall be included in all</span>
+<span class="cstat-no" title="statement not covered" > * copies or substantial portions of the Software.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR</span>
+<span class="cstat-no" title="statement not covered" > * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,</span>
+<span class="cstat-no" title="statement not covered" > * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE</span>
+<span class="cstat-no" title="statement not covered" > * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER</span>
+<span class="cstat-no" title="statement not covered" > * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,</span>
+<span class="cstat-no" title="statement not covered" > * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</span>
+<span class="cstat-no" title="statement not covered" > * SOFTWARE.</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > */const a=[["path",{d:"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{cx:"12",cy:"12",r:"3"}]];return s(()=&gt;Z(p,Y({name:"eye"},()=&gt;t,{get iconNode(){return a},children:S(P,(i,l)=&gt;{var f=E(),v=k(f);V(v,e,"default",{},null),h(i,f)}),$$slots:{default:!0}})),"component",P,60,0,{componentTag:"Icon"}),M({...F()})}class pe{static async signUp(e,t,a={}){const{data:i,error:l}=await g.auth.signUp({email:e,password:t,options:{data:{full_name:a.fullName,role:a.role||"user",tenant_id:a.tenantId}}});if(l)throw l;return i}static async signIn(e,t){var l;console.log("🔐 AuthService: Attempting sign in for:",e);const{data:a,error:i}=await g.auth.signInWithPassword({email:e,password:t});if(i)throw console.log("❌ AuthService: Sign in error:",i),i;return console.log("✅ AuthService: Sign in successful, user:",(l=a.user)==null?void 0:l.email),a}static async signOut(){const{error:e}=await g.auth.signOut();if(e)throw e}static async getCurrentUser(){const{data:{user:e},error:t}=await g.auth.getUser();if(t)throw t;return e}static async getCurrentSession(){const{data:{session:e},error:t}=await g.auth.getSession();if(t)throw t;return e}static async resetPassword(e){const{error:t}=await g.auth.resetPasswordForEmail(e,{redirectTo:`${window.location.origin}/auth/reset-password`});if(t)throw t}static async updatePassword(e){const{error:t}=await g.auth.updateUser({password:e});if(t)throw t}static async updateProfile(e){const{data:t,error:a}=await g.auth.updateUser({data:e});if(a)throw a;return t}}r[x]="src/lib/components/auth/LoginForm.svelte";var fe=Q(K('&lt;div class="flex items-center"&gt;&lt;div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"&gt;&lt;/div&gt; Signing in...&lt;/div&gt;'),r[x],[[154,10,[[155,12]]]]),ge=Q(K('&lt;div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md bg-white py-8 px-4 shadow-lg rounded-lg sm:px-10"&gt;&lt;!&gt; &lt;h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900"&gt;Sign in to your account&lt;/h2&gt; &lt;p class="mt-2 text-center text-sm text-gray-600"&gt;Welcome back! Sign in to continue managing your workforce&lt;/p&gt; &lt;form class="space-y-6"&gt;&lt;div&gt;&lt;label for="email" class="block text-sm font-medium text-gray-700"&gt;Email address&lt;/label&gt; &lt;div class="mt-1"&gt;&lt;!&gt;&lt;/div&gt;&lt;/div&gt; &lt;div&gt;&lt;label for="password" class="block text-sm font-medium text-gray-700"&gt;Password&lt;/label&gt; &lt;div class="mt-1 relative"&gt;&lt;!&gt; &lt;!&gt;&lt;/div&gt;&lt;/div&gt; &lt;div class="flex items-center justify-between"&gt;&lt;!&gt; &lt;a href="/auth/forgot-password" class="text-sm text-primary hover:underline disabled:opacity-50"&gt;Forgot your password?&lt;/a&gt;&lt;/div&gt;&lt;/form&gt;&lt;/div&gt;'),r[x],[[75,0,[[79,2],[82,2],[85,2,[[87,4,[[88,6],[91,6]]],[106,4,[[107,6],[110,6]]],[151,4,[[162,6]]]]]]]]);function r(p,e){A(new.target),B(e,!1,r);let t=H(!1),a=H(!1);async function i(o){o.preventDefault();const I=new FormData(o.target),u=I.get("email"),b=I.get("password");q(a,!0);try{if(!u||!b){T.error("Please fill in all fields");return}if(!u.includes("@")){T.error("Please enter a valid email address");return}const d=(await z(pe.signIn(u,b)))();T.success("Successfully signed in! Redirecting..."),(await z(new Promise(c=&gt;setTimeout(c,100))))(),(await z(ue()))(),me("/app")}catch(d){console.error(...de("error","Login error:",d));let c="An error occurred during sign in";d.message&amp;&amp;(d.message.includes("Invalid login credentials")?c="Invalid email or password. Please try again.":d.message.includes("Email not confirmed")?c="Please check your email and confirm your account before signing in.":d.message.includes("Too many requests")?c="Too many failed attempts. Please try again later.":c=d.message),T.error(c)}finally{q(a,!1)}}le();var l=ge(),f=w(l);s(()=&gt;ce(f,{type:"logo",size:"xl",mode:"dark"}),"component",r,78,2,{componentTag:"Branding"});var v=_(f,6),N=w(v),C=_(w(N),2),ee=w(C);s(()=&gt;W(ee,{id:"email",name:"email",type:"email",required:!0,autocomplete:"email",get disabled(){return m(a)},class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed",placeholder:"Enter your email"}),"component",r,92,8,{componentTag:"Input"}),y(C),y(N);var L=_(N,2),D=_(w(L),2),R=w(D);{var te=o=&gt;{s(()=&gt;W(o,{id:"password",name:"password",type:"text",autocomplete:"current-password",required:!0,get disabled(){return m(a)},class:"w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed",placeholder:"Enter your password"}),"component",r,112,10,{componentTag:"Input"})},ae=o=&gt;{s(()=&gt;W(o,{id:"password",name:"password",type:"password",autocomplete:"current-password",required:!0,get disabled(){return m(a)},class:"w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed",placeholder:"Enter your password"}),"component",r,123,10,{componentTag:"Input"})};s(()=&gt;O(R,o=&gt;{m(t)?o(te):o(ae,!1)}),"if",r,111,8)}var re=_(R,2);s(()=&gt;J(re,{type:"button",get disabled(){return m(a)},variant:"ghost",class:"absolute inset-y-0 right-0 pr-3 flex items-center disabled:opacity-50 disabled:cursor-not-allowed",onclick:()=&gt;q(t,!m(t)),children:S(r,(o,I)=&gt;{var u=E(),b=k(u);{var d=n=&gt;{s(()=&gt;$(n,{class:"h-5 w-5 text-gray-400"}),"component",r,142,12,{componentTag:"EyeOff"})},c=n=&gt;{s(()=&gt;P(n,{class:"h-5 w-5 text-gray-400"}),"component",r,144,12,{componentTag:"Eye"})};s(()=&gt;O(b,n=&gt;{m(t)?n(d):n(c,!1)}),"if",r,141,10)}h(o,u)}),$$slots:{default:!0}}),"component",r,134,8,{componentTag:"Button"}),y(D),y(L);var G=_(L,2),se=w(G);return s(()=&gt;J(se,{variant:"default",type:"submit",get disabled(){return m(a)},children:S(r,(o,I)=&gt;{var u=E(),b=k(u);{var d=n=&gt;{var U=fe();h(n,U)},c=n=&gt;{var U=oe("Sign in");h(n,U)};s(()=&gt;O(b,n=&gt;{m(a)?n(d):n(c,!1)}),"if",r,153,8)}h(o,u)}),$$slots:{default:!0}}),"component",r,152,6,{componentTag:"Button"}),ie(2),y(G),y(v),y(l),ne("submit",v,i),h(p,l),M({...F()})}j[x]="src/routes/+page.svelte";function j(p,e){return A(new.target),B(e,!1,j),s(()=&gt;r(p,{}),"component",j,5,0,{componentTag:"LoginForm"}),M({...F()})}export{j as component};</span>
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2025-08-22T07:27:13.337Z
+            </div>
+        <script src="../../../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../../../sorter.js"></script>
+        <script src="../../../../../../block-navigation.js"></script>
+    </body>
+</html>
+    

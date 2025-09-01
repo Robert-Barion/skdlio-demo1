@@ -18,9 +18,7 @@
 
     const modeMap = {
         light: 'fill-white',
-        dark: 'fill-black',
-        'light-icon': 'fill-white',
-        'dark-icon': 'fill-black'
+        dark: 'fill-black'
     };
 
     // Asset path using the utility function
@@ -32,5 +30,5 @@
 </script>
 
 <div class="flex flex-col items-center justify-center">
-    <img src={assetPath} alt={type} class={`${sizeMap[size]} ${modeMap[`${mode}-icon`]}`} />
+    <img src={assetPath} alt={type} class={`${sizeMap[size]} ${modeMap[mode]}`} />
 </div>

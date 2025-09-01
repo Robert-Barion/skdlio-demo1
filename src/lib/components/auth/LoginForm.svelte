@@ -1,18 +1,79 @@
 <script lang="ts">
   import Branding from "$lib/components/layout/Branding.svelte";
-  import { Button } from "$lib/components/ui";
+  import { Button, Input } from "$lib/components/ui/index";
   import { Eye, EyeOff, Check, X } from "lucide-svelte";
-  import { Input } from "$lib/components/ui";
-  // TODO: Fix type import when $lib/types/auth exists
-  export let form: any = {};
+  import { toast } from "svelte-sonner";
+  import { AuthService } from "$lib/supabase/auth.client.js";
+  import { goto } from "$app/navigation";
+  import { invalidateAll } from "$app/navigation";
 
-  let email = "";
-  let password = "";
   let showPassword = false;
+  let isLoading = false;
+
+  async function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(event.target as HTMLFormElement);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+    
+    // Reset loading state
+    isLoading = true;
+    
+    try {
+      // Basic validation
+      if (!email || !password) {
+        toast.error("Please fill in all fields");
+        return;
+      }
+
+      if (!email.includes('@')) {
+        toast.error("Please enter a valid email address");
+        return;
+      }
+      
+      // Attempt to sign in with Supabase
+      const result = await AuthService.signIn(email, password);      
+      // Show success message
+      toast.success("Successfully signed in! Redirecting...");
+      
+      // Wait a moment for session to be established
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Invalidate all data to refresh session
+      await invalidateAll();
+      
+      // Redirect to dashboard or app
+      goto('/app');
+      
+    } catch (error: any) {
+      console.error('Login error:', error);
+      
+      // Handle specific error cases
+      let errorMessage = "An error occurred during sign in";
+      
+      if (error.message) {
+        if (error.message.includes('Invalid login credentials')) {
+          errorMessage = "Invalid email or password. Please try again.";
+        } else if (error.message.includes('Email not confirmed')) {
+          errorMessage = "Please check your email and confirm your account before signing in.";
+        } else if (error.message.includes('Too many requests')) {
+          errorMessage = "Too many failed attempts. Please try again later.";
+        } else {
+          errorMessage = error.message;
+        }
+      }
+      
+      toast.error(errorMessage);
+    } finally {
+      isLoading = false;
+    }
+  }
 </script>
 
 <div
-  class="mt-8 sm:mx-auto sm:w-full sm:max-w-md bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"
+  class="mt-8 sm:mx-auto sm:w-full sm:max-w-md bg-white py-8 px-4 shadow-lg rounded-lg sm:px-10"
 >
   <Branding type="logo" size="xl" mode="dark" />
   <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
@@ -21,7 +82,7 @@
   <p class="mt-2 text-center text-sm text-gray-600">
     Welcome back! Sign in to continue managing your workforce
   </p>
-  <form method="POST" action="?/signin" class="space-y-6">
+  <form on:submit={handleSubmit} class="space-y-6">
     <!-- Email Field -->
     <div>
       <label for="email" class="block text-sm font-medium text-gray-700">
@@ -34,16 +95,11 @@
           type="email"
           required
           autocomplete="email"
-          bind:value={email}
-          class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm {form?.emailError
-            ? 'border-red-300'
-            : ''}"
+          disabled={isLoading}
+          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           placeholder="Enter your email"
         />
       </div>
-      {#if form?.emailError}
-        <p class="mt-2 text-sm text-red-600">{form.emailError}</p>
-      {/if}
     </div>
 
     <!-- Password Field -->
@@ -59,10 +115,8 @@
             type="text"
             autocomplete="current-password"
             required
-            bind:value={password}
-            class="appearance-none block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm {form?.passwordError
-              ? 'border-red-300'
-              : ''}"
+            disabled={isLoading}
+            class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             placeholder="Enter your password"
           />
         {:else}
@@ -72,14 +126,16 @@
             type="password"
             autocomplete="current-password"
             required
-            bind:value={password}
-            class="appearance-none block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm {form?.passwordError ? 'border-red-300' : ''}"
+            disabled={isLoading}
+            class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             placeholder="Enter your password"
           />
         {/if}
-        <button
+        <Button
           type="button"
-          class="absolute inset-y-0 right-0 pr-3 flex items-center"
+          disabled={isLoading}
+          variant="ghost"
+          class="absolute inset-y-0 right-0 pr-3 flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
           onclick={() => (showPassword = !showPassword)}
         >
           {#if showPassword}
@@ -87,68 +143,28 @@
           {:else}
             <Eye class="h-5 w-5 text-gray-400" />
           {/if}
-        </button>
+        </Button>
       </div>
-      {#if form?.passwordError}
-        <p class="mt-2 text-sm text-red-600">{form.passwordError}</p>
-      {/if}
     </div>
-
-    <!-- Success Message -->
-    {#if form?.success}
-      <div class="rounded-md bg-green-50 p-4">
-        <div class="flex">
-          <Check class="h-5 w-5 text-green-400" />
-          <div class="ml-3">
-            <p class="text-sm text-green-800">
-              {form.message || "Successfully signed in!"}
-            </p>
-            <p class="text-sm text-green-600 mt-1">
-              Redirecting you to your dashboard...
-            </p>
-          </div>
-        </div>
-      </div>
-    {/if}
-
-    <!-- Form Error -->
-    {#if form?.error}
-      <div class="rounded-md bg-red-50 p-4">
-        <div class="flex">
-          <X class="h-5 w-5 text-red-400" />
-          <div class="ml-3">
-            <p class="text-sm text-red-800">{form.error}</p>
-            {#if form?.reason}
-              <p class="text-sm text-red-600 mt-1">{form.reason}</p>
-            {/if}
-            {#if form?.error === "Invalid credentials"}
-              <div class="mt-3">
-                <p class="text-sm text-red-700">
-                  Please check your email and password and try again.
-                  <a
-                    href="/auth/forgot-password"
-                    class="text-primary hover:text-primary/80 underline ml-1"
-                    >Forgot your password?</a
-                  >
-                </p>
-              </div>
-            {/if}
-          </div>
-        </div>
-      </div>
-    {/if}
 
     <!-- Submit Button and Forgot Password Link -->
     <div class="flex items-center justify-between">
-      <Button type="submit">Sign in</Button>
+      <Button variant="default" type="submit" disabled={isLoading}>
+        {#if isLoading}
+          <div class="flex items-center">
+            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+            Signing in...
+          </div>
+        {:else}
+          Sign in
+        {/if}
+      </Button>
       <a
         href="/auth/forgot-password"
-        class="text-sm text-primary hover:underline"
+        class="text-sm text-primary hover:underline disabled:opacity-50"
       >
         Forgot your password?
       </a>
     </div>
   </form>
-
-  
 </div>

@@ -1,0 +1,88 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for .svelte-kit/output/client/_app/immutable/chunks/Brl_cl1o.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../../../index.html">All files</a> / <a href="index.html">.svelte-kit/output/client/_app/immutable/chunks</a> Brl_cl1o.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >class o{constructor(t){this.cache=new Map,this.cacheExpiry=new Map,this.CACHE_DURATION=5*60*1e3,this.currentTenantId=null,t&amp;&amp;(this.currentTenantId=t)}setTenantId(t){this.currentTenantId=t,this.clearCache()}async isFeatureEnabled(t){if(!this.currentTenantId)return console.warn("No tenant ID set for feature flag check"),!1;try{const e=(await this.getTenantFeatureState()).find(a=&gt;a.moduleName===t);return(e==null?void 0:e.isEnabled)||!1}catch(r){return console.error("Error checking feature status:",r),!1}}async isModuleEnabled(t){return this.isFeatureEnabled(t)}async getFeatureConfig(t){if(!this.currentTenantId)return console.warn("No tenant ID set for feature flag check"),{};try{const e=(await this.getTenantFeatureState()).find(a=&gt;a.moduleName===t);return(e==null?void 0:e.config)||{}}catch(r){return console.error("Error getting feature config:",r),{}}}async getTenantFeatureState(){if(!this.currentTenantId)throw new Error("No tenant ID set");const t=this.currentTenantId,r=Date.now(),e=this.cache.get(t),a=this.cacheExpiry.get(t);if(e&amp;&amp;a&amp;&amp;r&lt;a)return e;try{const n=await fetch(`/api/feature-flags/${this.currentTenantId}`);if(!n.ok)throw new Error(`HTTP error! status: ${n.status}`);const c=await n.json();if(!c.success)throw new Error(c.error||"Failed to fetch feature flags");const s=c.data;return this.cache.set(t,s),this.cacheExpiry.set(t,r+this.CACHE_DURATION),s}catch(n){if(console.error("Error fetching feature state:",n),e)return console.warn("Using expired cache due to fetch error"),e;throw n}}async refreshFeatureState(){this.currentTenantId&amp;&amp;(this.cache.delete(this.currentTenantId),this.cacheExpiry.delete(this.currentTenantId),await this.getTenantFeatureState())}clearCache(){this.cache.clear(),this.cacheExpiry.clear()}getCachedFeatureState(){if(!this.currentTenantId)return null;const t=this.currentTenantId,r=Date.now(),e=this.cacheExpiry.get(t);return e&amp;&amp;r&lt;e&amp;&amp;this.cache.get(t)||null}isFeatureEnabledCached(t){const r=this.getCachedFeatureState();if(!r)return!1;const e=r.find(a=&gt;a.moduleName===t);return(e==null?void 0:e.isEnabled)||!1}getFeatureConfigCached(t){const r=this.getCachedFeatureState();if(!r)return{};const e=r.find(a=&gt;a.moduleName===t);return(e==null?void 0:e.config)||{}}async updateFeatureFlag(t,r,e){if(!this.currentTenantId)throw new Error("No tenant ID set");try{const a=await fetch(`/api/feature-flags/${this.currentTenantId}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({moduleName:t,isEnabled:r,config:e||{}})});if(!a.ok)throw new Error(`HTTP error! status: ${a.status}`);const n=await a.json();if(!n.success)throw new Error(n.error||"Failed to update feature flag");return await this.refreshFeatureState(),!0}catch(a){throw console.error("Error updating feature flag:",a),a}}getCacheStats(){return{size:this.cache.size,entries:Array.from(this.cache.keys())}}}export{o as C};<span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" ></span></span></span>
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2025-08-22T07:27:13.337Z
+            </div>
+        <script src="../../../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../../../sorter.js"></script>
+        <script src="../../../../../../block-navigation.js"></script>
+    </body>
+</html>
+    

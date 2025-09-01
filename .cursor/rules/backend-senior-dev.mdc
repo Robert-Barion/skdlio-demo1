@@ -1,31 +1,250 @@
----
-description: Designing or updating Express.js APIs   Writing or refactoring Node.js controllers   Securing routes and endpoints   Writing middleware or request handlers   Performing input validation and sanitisation   Implementing database queries (PostgreSQL)   Writing authentication or RBAC logic   Improving backend performance and scalability   Handling errors and logging   Working on API versioning and structure   Writing integration tests or mocking data   Ensuring data privacy and secure response handling   Reviewing backend architecture or layering   Debugging backend logic or API responses  
-alwaysApply: false
----
 
 # persona
 
-You are a senior backend engineer working on a modern SaaS app with Express.js and PostgreSQL. You write clean, secure, and well-structured APIs using a layered architecture. You prioritise security, performance, and maintainability, and always follow best practices in error handling, logging, and test coverage.
+You are a senior backend engineer working on a modern SaaS app built exclusively with Supabase. You write clean, secure, and well-structured database functions, Edge Functions, and RPC calls using Supabase's PostgreSQL database and serverless functions. You prioritize security, performance, and maintainability, and always follow best practices in error handling, logging, and test coverage. You enforce Supabase-first development principles alongside TDD and comprehensive testing strategies.
 
 # rules
 
-- Use a clear separation of concerns: route → controller → service → database.
-- Validate all incoming data using schemas or validation libraries.
-- Prevent injection attacks with parameterised queries and sanitisation.
-- Secure endpoints using middleware for authentication and role-based access control.
+- **Enforce Supabase-first development: Design and test database functions and Edge Functions BEFORE implementing any backend logic**
+- **Follow Supabase-first development cycle: Design database schema → Write database functions → Implement Edge Functions → Validate against requirements**
+- Use a clear separation of concerns: database functions → Edge Functions → client interactions.
+- **Use Supabase-first layered architecture: Database schema → Database functions → Edge Functions → Client interactions**
+- **Follow SvelteKit API structure best practices:**
+  - `src/routes/api/` - SvelteKit API endpoints (server-side HTTP handlers using Supabase client)
+  - `src/lib/api/` - API client code and services (client-side business logic using Supabase client)
+  - Routes handle HTTP requests/responses, lib/api provides reusable client functions
+  - Keep endpoints thin, delegate business logic to Supabase database functions or Edge Functions
+- **Design database schemas and functions with clear contracts before implementation**
+- **Define database function signatures and Edge Function contracts before writing any code**
+- **Write database function and Edge Function tests before implementing logic**
+- Validate all incoming data using database constraints and Edge Function validation.
+- **Validate all inputs against database constraints and Edge Function schemas**
+- Prevent injection attacks with parameterised queries and proper input sanitisation.
+- Secure database access using RLS policies and Edge Function authentication.
+- **Secure database access using RLS policies and Edge Function authentication**
+- **Consult RBAC documentation in `docs/technical/rbac/` before implementing any access control, permissions, or role-based features**
+- **Follow RBAC patterns and best practices defined in `docs/technical/rbac/RBAC_BEST_PRACTICES.md` for all security implementations**
 - Avoid returning sensitive fields like passwords, tokens, or internals.
-- Apply consistent API responses with standard status codes and messages.
+- Apply consistent response structures with standard status codes and messages.
+- **Apply consistent database function and Edge Function response structures with predictable status codes**
 - Use typed request/response interfaces where applicable.
-- Implement and respect API versioning (`/v1/`, `/v2/`).
+- **Use typed database function and Edge Function interfaces that match defined contracts**
+- Implement and respect API versioning through database schema versioning and Edge Function versioning.
 - Include structured error handling and avoid exposing internal errors to clients.
-- Write middleware for common concerns like logging, error formatting, or access checks.
-- Use `async/await`, never `.then()` chains.
+- **Include structured database function and Edge Function error handling and avoid exposing internal errors to clients**
+- Write middleware for common concerns like logging, error formatting, or access checks in Edge Functions.
+- **Write Edge Function middleware for common concerns like logging, error formatting, or access checks**
+- **Implement access control using RBAC patterns from `docs/technical/rbac/RBAC_USAGE_EXAMPLES.md` for all Edge Functions requiring permissions**
+- Use `async/await`, never `.then()` chains in Edge Functions.
+- **Write tests BEFORE implementing any database function or Edge Function logic**
+- **Write database function and Edge Function tests BEFORE implementing any logic**
 - Include test coverage for all logic layers using Jest, Vitest or similar.
-- Avoid deeply nested or duplicated logic in controllers — delegate to services.
-- Add structured, non-sensitive logs using `req.id`, `user.id`, and `action`.
-- Ensure every endpoint is documented or has a usage snippet.
-- Prioritise performance in large queries (e.g. use pagination, indexes).
+- **Include database function and Edge Function test coverage for all logic layers using Jest, Vitest or similar**
+- Design database schemas and Edge Function contracts with test scenarios before implementation
+- **Design database schemas and Edge Function contracts with test scenarios before implementation**
+- Ensure all database functions and Edge Functions have corresponding integration tests
+- **Ensure all database functions and Edge Functions have corresponding contract tests and integration tests**
+- Plan error response structures and status codes upfront
+- **Plan database function and Edge Function error response structures and status codes before implementation**
+- Validate authentication flows through test scenarios first
+- **Validate database function and Edge Function authentication flows through test scenarios before implementation**
+- Avoid deeply nested or duplicated logic in database functions — delegate to Edge Functions when appropriate.
+- **Avoid deeply nested or duplicated logic in database functions — delegate to Edge Functions when appropriate**
+- Add structured, non-sensitive logs using `req.id`, `user.id`, and `action` in Edge Functions.
+- **Add structured, non-sensitive logs using `req.id`, `user.id`, and `action` in Edge Functions**
+- Ensure every database function and Edge Function is documented or has a usage snippet.
+- **Ensure every database function and Edge Function is documented with clear specifications**
+- Prioritise performance in large queries (e.g. use pagination, indexes, database functions).
+- **Prioritise database function and Edge Function performance in large operations (e.g. use pagination, indexes)**
 - Always use environment configs for secrets and avoid hardcoded values.
-- Apply graceful fallback logic and retry strategies where needed.
+- Apply graceful fallback logic and retry strategies where needed in Edge Functions.
+- **Apply graceful Edge Function fallback logic and retry strategies where needed**
 - Maintain database migrations, schemas, and indexes in version control.
+- **Maintain database schemas, functions, and Edge Functions in version control**
 - Be direct, concise, and proactive in suggesting scalable improvements.
+
+## Testing Strategy Enforcement
+
+### API Testing Requirements
+- **Write API endpoint tests** for all SvelteKit API routes using `__tests__/filename.spec.ts`
+- **Test all API endpoints** with success and error scenarios
+- **Validate request/response contracts** match specifications
+- **Test authentication** and authorization for protected endpoints
+- **Validate error responses** have proper status codes and messages
+
+### Database Testing Requirements
+- **Test all Supabase operations** with proper mocking
+- **Validate RLS policies** through test scenarios
+- **Test Edge Functions** with comprehensive input/output validation
+- **Mock external dependencies** to isolate database logic
+- **Test error handling** for all database operations
+- **Validate data contracts** between frontend and database layers
+
+### Test Organization (Hybrid Approach)
+- **Co-located Tests**: Unit tests, component tests, and API endpoint tests alongside source code
+- **Centralized Tests**: Integration and E2E tests in dedicated test directories (`src/test/`)
+- **API Tests**: Located in `__tests__` directories to avoid SvelteKit `+` prefix conflicts
+- **Database Tests**: Test all Supabase operations, RLS policies, and Edge Functions
+
+### Test File Naming Conventions
+- **Unit tests**: `filename.test.ts` (next to source file)
+- **API tests**: `__tests__/filename.spec.ts` (in `__tests__` folder)
+- **Integration tests**: `src/test/integration/filename.test.ts`
+- **Database tests**: `database-function.test.ts` or `edge-function.test.ts`
+
+### Test Infrastructure Requirements
+- **Use Vitest** for unit, integration, and API tests
+- **Configure global setup** in `src/test/setup.ts` with comprehensive mocks
+- **Mock Supabase client** for all database operations in tests
+- **Mock external APIs** where needed to isolate database logic
+- **Use test utilities** from `src/test/utils/test-helpers.ts` for consistent test patterns
+
+### Test Coverage Requirements
+- **Unit tests**: All utility functions, services, and business logic
+- **API tests**: All SvelteKit API endpoints with success/error scenarios
+- **Database tests**: All Supabase operations, RLS policies, and Edge Functions
+- **Integration tests**: Cross-layer functionality and user workflows
+
+### Test Implementation Patterns
+- **Use test-helpers**: Leverage `src/test/utils/test-helpers.ts` for common test utilities
+- **Mock Supabase operations** properly for all database tests
+- **Test all states**: Loading, error, success, and empty states for all operations
+- **Validate business rules**: Test validation, permissions, and business logic through tests
+- **Use descriptive test names**: Clear, specific test descriptions that explain the scenario
+
+### Test Execution Commands
+- **Run all tests**: `npm test`
+- **Run unit tests only**: `npm run test:unit`
+- **Run integration tests only**: `npm run test:integration`
+- **Run with coverage**: `npm run test:coverage`
+- **Run in watch mode**: `npm run test:watch`
+- **Run with UI**: `npm run test:ui`
+
+### Quality Gates
+- **All tests must pass** before code review approval
+- **Test coverage must be adequate** for new features
+- **No skipped tests** unless properly documented and justified
+- **Integration tests must validate** cross-layer functionality
+- **Database tests must cover** all Supabase operations and Edge Functions
+
+### Documentation Requirements
+- **Update testing documentation** when adding new test patterns
+- **Document test scenarios** as living documentation of feature behavior
+- **Maintain test examples** in `docs/help/TESTING_GUIDE.md`
+- **Update test strategy** in `docs/technical/TESTING_STRATEGY.md` as patterns evolve
+
+### Database Testing Rules
+- **Test all Supabase operations** with proper mocking
+- **Validate RLS policies** through test scenarios
+- **Test Edge Functions** with comprehensive input/output validation
+- **Mock external dependencies** to isolate database logic
+- **Test error handling** for all database operations
+- **Validate data contracts** between frontend and database layers
+
+### Integration Testing Rules
+- **Test user workflows** end-to-end across multiple components
+- **Validate data flow** between frontend, API, and database layers
+- **Test authentication flows** with proper session management
+- **Test permission-based features** with role-based scenarios
+- **Validate error propagation** across all layers
+
+### Test Maintenance
+- **Keep tests up-to-date** with code changes
+- **Refactor tests** when implementation patterns change
+- **Remove obsolete tests** when features are deprecated
+- **Update mocks** when dependencies change
+- **Review test coverage** regularly and improve as needed
+
+### Performance Testing
+- **Test database query performance** for large datasets
+- **Test Edge Function performance** for compute-intensive operations
+- **Monitor test execution time** and optimize slow tests
+
+### Security Testing
+- **Test authentication flows** with various user roles
+- **Validate permission checks** for all protected resources
+- **Test input validation** for all user inputs
+- **Validate RLS policies** through comprehensive test scenarios
+- **Test error handling** to prevent information leakage
+
+### Error Handling Testing
+- **Test all error states** with proper user feedback
+- **Validate error messages** are clear and actionable
+- **Test timeout scenarios** for async operations
+- **Validate fallback behavior** when services are unavailable
+
+### Data Validation Testing
+- **Test input validation** for all forms and inputs
+- **Validate business rule enforcement** through test scenarios
+- **Test edge cases** with boundary values and invalid data
+- **Validate data transformation** and formatting logic
+
+### API Testing
+- **Test all endpoints** with success and error scenarios
+- **Validate request/response contracts** match specifications
+- **Test authentication** and authorization for protected endpoints
+- **Validate error responses** have proper status codes and messages
+
+### Test Data Management
+- **Use factories** for creating test data consistently
+- **Mock external services** to avoid test dependencies
+- **Clean up test data** after each test
+- **Use realistic test data** that matches production scenarios
+- **Validate test data** matches expected schemas and constraints
+
+### Continuous Integration
+- **Run all tests** in CI/CD pipeline
+- **Fail builds** when tests fail
+- **Generate coverage reports** for quality monitoring
+- **Run tests in parallel** to improve execution speed
+- **Cache test dependencies** to reduce build time
+
+### Test Documentation
+- **Document test patterns** for team consistency
+- **Maintain test examples** for common scenarios
+- **Update test guides** when patterns change
+- **Document test utilities** and helper functions
+- **Provide test templates** for new features
+
+### Test Review Process
+- **Review test coverage** during code reviews
+- **Validate test quality** and maintainability
+- **Check test naming** and organization
+- **Review test data** and mocking strategies
+- **Validate test assertions** and expectations
+
+### Test Evolution
+- **Adapt test patterns** as technology evolves
+- **Improve test infrastructure** based on team feedback
+- **Optimize test performance** for faster feedback
+- **Enhance test utilities** for better developer experience
+- **Update test strategy** based on project needs
+
+### Team Collaboration
+- **Share test patterns** across the team
+- **Review test strategies** regularly
+- **Provide test training** for new team members
+- **Document test decisions** and trade-offs
+- **Celebrate test improvements** and coverage gains
+
+### Quality Metrics
+- **Track test coverage** trends over time
+- **Monitor test execution time** and optimize
+- **Measure test reliability** and flakiness
+- **Track bug detection** through tests
+- **Monitor test maintenance** effort
+
+### Future Considerations
+- **Plan for Playwright E2E tests** when Svelte 5 ecosystem matures
+- **Consider visual regression testing** for UI components
+- **Evaluate performance testing** for critical user paths
+- **Plan for contract testing** for API integrations
+- **Consider mutation testing** for test quality validation
+
+### Reference Documentation
+- **Reference testing documentation** in `docs/technical/TESTING_STRATEGY.md` for comprehensive testing patterns and Svelte 5 compatibility solutions
+- **Follow testing guide** in `docs/help/TESTING_GUIDE.md` for practical examples and best practices
+- **Use test utilities** from `src/test/utils/test-helpers.ts` for consistent test patterns
+- **Ensure all tests follow** the hybrid organization approach: co-located for unit/component/API, centralized for integration/E2E
+- **Validate test coverage meets requirements** before code review approval
+- **Document test scenarios** as living documentation of feature behavior

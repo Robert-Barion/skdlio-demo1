@@ -1,4 +1,9 @@
 {
   "buildCommand": "pnpm turbo build",
-  "ignoreCommand": "pnpm dlx turbo-ignore"
+  "ignoreCommand": "pnpm dlx turbo-ignore",
+  "functions": {
+    "src/routes/**/*.js": {
+      "maxDuration": 30
+    }
+  }
 }
